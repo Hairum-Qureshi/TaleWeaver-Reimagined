@@ -2,7 +2,6 @@
 
 @import "tailwindcss";
 
-/* register font to tailwind */
 @theme {
 	--font-playfair: "Playfair Display", serif;
 }
