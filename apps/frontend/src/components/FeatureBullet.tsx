@@ -9,7 +9,7 @@ export default function FeatureBullet({
 }) {
 	return (
 		<div className="flex items-center gap-4 text-white">
-			<div className="text-2xl border border-slate-600 rounded-md p-3">
+			<div className="text-2xl border border-slate-600 bg-slate-800 rounded-md p-3">
 				{icon}
 			</div>
 			<div className="flex flex-col space-y-0.5">
