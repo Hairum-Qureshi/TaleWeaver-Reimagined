@@ -1,4 +1,5 @@
 import { Global, Module } from '@nestjs/common';
+import { HttpModule } from '@nestjs/axios';
 import { UserRepository } from 'src/repositories/user.repository';
 import { AuthService } from './services/auth.service';
 import { AuthController } from './auth.controller';
@@ -16,6 +17,7 @@ import { RefreshTokenStrategy } from './strategies/refresh-token.strategy';
   imports: [
     PassportModule.register({ defaultStrategy: 'jwt' }),
     JwtModule.register({}),
+    HttpModule,
   ],
   providers: [
     AuthService,

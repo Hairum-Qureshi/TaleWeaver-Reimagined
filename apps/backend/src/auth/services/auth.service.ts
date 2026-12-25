@@ -5,6 +5,7 @@ import {
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
+import { HttpService } from '@nestjs/axios';
 import type { Response } from 'express';
 import { UserRepository } from 'src/repositories/user.repository';
 import { OAuth2Client } from 'google-auth-library';
@@ -16,6 +17,7 @@ import { CookieService } from './cookie.service';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import crypto from 'crypto';
 import type { Cache } from 'cache-manager';
+import { firstValueFrom } from 'rxjs';
 
 @Injectable()
 export class AuthService {
@@ -26,6 +28,7 @@ export class AuthService {
     private tokensService: TokensService,
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
     private cookieService: CookieService,
+    private httpService: HttpService,
   ) {}
 
   private configureTokenCookies = async (
@@ -43,19 +46,27 @@ export class AuthService {
     this.cookieService.setAuthCookies(res, refreshToken, accessToken, sid);
   };
 
-  async googleAuth(googleIdToken: string, res: Response) {
-    const ticket = await this.googleOAuthClient
-      .verifyIdToken({
-        idToken: googleIdToken,
-        audience: process.env.GOOGLE_CLIENT_ID,
-      })
-      .catch(() => {
-        throw new UnauthorizedException('Invalid Google ID token');
-      });
+  async googleAuth(accessToken: string, res: Response) {
+    const response = await firstValueFrom(
+      this.httpService.get('https://www.googleapis.com/oauth2/v3/userinfo', {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }),
+    );
 
-    const googleUser = ticket.getPayload();
+    if (response.status !== 200) {
+      throw new UnauthorizedException('Invalid Google access token');
+    }
 
-    if (!googleUser?.email || !googleUser.email_verified)
+    const googleUser = (await response.data) as {
+      email: string;
+      picture: string;
+      given_name: string;
+      family_name: string;
+    };
+
+    if (!googleUser?.email)
       throw new UnauthorizedException('Invalid Google credentials');
 
     const { email, picture, given_name, family_name } = googleUser;
@@ -74,10 +85,10 @@ export class AuthService {
 
     const createdUser = await this.userRepository.createUser({
       id: snowflake.generate(),
-      first_name: given_name as string,
-      last_name: family_name as string,
+      first_name: given_name,
+      last_name: family_name,
       email,
-      profile_picture: picture as string,
+      profile_picture: picture,
       created_at: new Date(),
       updated_at: new Date(),
     });
