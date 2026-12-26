@@ -13,7 +13,9 @@ export default function FeatureBullet({
 				{icon}
 			</div>
 			<div className="flex flex-col space-y-0.5">
-				<h2 className="text-lg font-semibold text-sky-200">{header}</h2>
+				<h2 className="text-lg font-semibold text-sky-200 font-lligat">
+					{header}
+				</h2>
 				<p className="font-serif text-base">{text}</p>
 			</div>
 		</div>
