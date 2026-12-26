@@ -180,9 +180,16 @@ export default function TermsOfService() {
 								apply to your use of TaleWeaver.
 							</p>
 							<p>
-								Our Privacy Policy describes how we collect, process, store, and
-								disclose personal information, as well as the privacy rights and
-								choices available to you.
+								Our{" "}
+								<a
+									href="/privacy-policy"
+									className="text-violet-300 underline decoration-violet-400/40 underline-offset-4 hover:text-violet-200"
+								>
+									Privacy Policy
+								</a>{" "}
+								describes how we collect, process, store, and disclose personal
+								information, as well as the privacy rights and choices available
+								to you.
 							</p>
 							<p>
 								If you do not agree to these Terms, you must not create an
