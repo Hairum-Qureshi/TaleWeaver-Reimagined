@@ -51,6 +51,16 @@ export class AuthController {
 
   @Redirect()
   @Get('discord/redirect')
+  @ApiResponse({
+    status: 200,
+    description: 'Successfully signed user in with Discord',
+  })
+  @ApiNotFoundResponse({
+    description: 'Code not found',
+  })
+  @ApiUnauthorizedResponse({
+    description: 'Failed to get Discord access token',
+  })
   async discordAuth(
     @Query('code') code: string,
     @Res({ passthrough: true }) res: express.Response,
