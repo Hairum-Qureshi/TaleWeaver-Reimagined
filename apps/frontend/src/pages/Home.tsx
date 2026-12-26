@@ -75,7 +75,7 @@ export default function Home() {
 							<div className="mt-8 flex w-full max-w-sm flex-col">
 								{status === "authenticated" ? (
 									<button
-										className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-white hover:cursor-pointer hover:bg-indigo-700 font-lligat"
+										className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-white hover:cursor-pointer hover:bg-indigo-700 font-lligat text-xl"
 										onClick={() => navigate("/all-starters")}
 									>
 										Go to Feed
