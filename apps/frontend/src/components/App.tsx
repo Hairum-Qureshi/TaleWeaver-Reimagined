@@ -1,12 +1,16 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Loading from "./Loading";
 import AuthWrapper from "./middleware/AuthWrapper";
 import Home from "../pages/Home";
 import Profile from "../pages/Profile";
 import NotFound from "../pages/NotFound";
+import TermsOfService from "../pages/TermsOfService";
+import PrivacyPolicy from "../pages/PrivacyPolicy";
 import { GoogleOAuthProvider } from "@react-oauth/google";
 import useInitializeAuth from "../hooks/useIntializeAuth";
 import { useAuthStore } from "../stores/auth.store";
 import "../css/index.css";
+import Navbar from "./Navbar";
 
 export default function App() {
 	const { error } = useInitializeAuth();
@@ -15,7 +19,7 @@ export default function App() {
 	if (status === "initializing") {
 		if (error) return <p>Unable to verify your session. Please reload.</p>;
 
-		return <p>Initializing authentication...</p>;
+		return <Loading />;
 	}
 
 	return (
@@ -28,6 +32,8 @@ export default function App() {
 					<Route element={<AuthWrapper />}>
 						<Route path="/profile" element={<Profile />} />
 					</Route>
+					<Route path="/terms-of-service" element={<TermsOfService />} />
+					<Route path="/privacy-policy" element={<PrivacyPolicy />} />
 					<Route path="*" element={<NotFound />} />
 				</Routes>
 			</GoogleOAuthProvider>
