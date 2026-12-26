@@ -8,6 +8,13 @@
       "when": 1797822982133,
       "tag": "0000_cool_natasha_romanoff",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1798250025806,
+      "tag": "0001_round_earthquake",
+      "breakpoints": true
     }
   ]
 }
