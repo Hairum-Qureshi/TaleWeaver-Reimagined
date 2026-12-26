@@ -56,6 +56,8 @@ export class AuthService {
     email: string,
     global_name: string,
     last_name: string,
+    provider: 'google' | 'discord',
+    provider_id: string,
   ) {
     const snowflake = new SnowflakeId({
       mid: 42,
@@ -69,8 +71,9 @@ export class AuthService {
       last_name: last_name,
       email,
       profile_picture: avatar,
-      created_at: new Date(),
-      updated_at: new Date(),
+      timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,
+      provider,
+      provider_id,
     });
 
     await this.configureTokenCookies(res, createdUser.id, createdUser.email);
@@ -95,12 +98,19 @@ export class AuthService {
       picture: string;
       given_name: string;
       family_name: string;
+      sub: string;
     };
 
     if (!googleUser?.email)
       throw new UnauthorizedException('Invalid Google credentials');
 
-    const { email, picture, given_name, family_name } = googleUser;
+    const {
+      email,
+      picture,
+      given_name,
+      family_name,
+      sub: providerId,
+    } = googleUser;
 
     const user = await this.userRepository.findUserByEmail(email);
 
@@ -117,6 +127,8 @@ export class AuthService {
       email,
       given_name,
       family_name,
+      'google',
+      providerId,
     );
   }
 
@@ -164,7 +176,13 @@ export class AuthService {
       }),
     );
 
-    const { username, avatar, email, global_name } = userInfo.data;
+    const {
+      username,
+      avatar,
+      email,
+      global_name,
+      id: providerId,
+    } = userInfo.data;
 
     const user = await this.userRepository.findUserByEmail(email as string);
 
@@ -183,6 +201,8 @@ export class AuthService {
       email as string,
       global_name as string,
       '',
+      'discord',
+      providerId as string,
     );
 
     return {
