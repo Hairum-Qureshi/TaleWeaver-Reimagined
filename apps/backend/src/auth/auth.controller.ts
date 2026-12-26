@@ -9,6 +9,9 @@ import {
   Res,
   UseGuards,
   UnauthorizedException,
+  Redirect,
+  Query,
+  NotFoundException,
 } from '@nestjs/common';
 import { ApiExcludeController } from '@nestjs/swagger';
 import {
@@ -44,6 +47,17 @@ export class AuthController {
     @Res({ passthrough: true }) res: express.Response,
   ) {
     return await this.authService.googleAuth(accessToken, res);
+  }
+
+  @Redirect()
+  @Get('discord/redirect')
+  async discordAuth(
+    @Query('code') code: string,
+    @Res({ passthrough: true }) res: express.Response,
+  ) {
+    if (!code) throw new NotFoundException('Code is required');
+
+    return await this.authService.discordAuth(code, res);
   }
 
   @UseGuards(AuthGuard('jwt'))
