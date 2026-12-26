@@ -64,7 +64,7 @@ export default function Navbar() {
 		>
 			{!isAuthenticated ? (
 				<nav className="bg-slate-950/95 w-full flex p-3 border-b-2 border-b-slate-800">
-					<Link to="/">
+					<Link to="/" className="flex items-center">
 						<h1 className="font-semibold mx-3 uppercase text-xl font-playfair text-center text-white">
 							Tale Weaver
 						</h1>
