@@ -1,4 +1,5 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import AllStarters from "../pages/AllStarters";
 import Loading from "./Loading";
 import AuthWrapper from "./middleware/AuthWrapper";
 import Home from "../pages/Home";
@@ -29,10 +30,13 @@ export default function App() {
 			>
 				<Routes>
 					<Route path="/" element={<Home />} />
-					<Route element={<AuthWrapper />}>
-						<Route path="/profile" element={<Profile />} />
-					</Route>
 					<Route path="/terms-of-service" element={<TermsOfService />} />
+					<Route element={<Navbar />}>
+						<Route path="/all-starters" element={<AllStarters />} />
+						<Route element={<AuthWrapper />}>
+							<Route path="/profile/:username" element={<Profile />} />
+						</Route>
+					</Route>
 					<Route path="/privacy-policy" element={<PrivacyPolicy />} />
 					<Route path="*" element={<NotFound />} />
 				</Routes>
