@@ -72,7 +72,7 @@ export default function Home() {
 								Create stories that are{" "}
 								<em className="text-indigo-200">worth getting lost in.</em>
 							</h2>
-							<div className="mt-8 flex w-full max-w-sm flex-col gap-3">
+							<div className="mt-8 flex w-full max-w-sm flex-col">
 								{status === "authenticated" ? (
 									<button
 										className="w-full rounded-lg bg-indigo-600 px-4 py-2 text-white hover:cursor-pointer hover:bg-indigo-700"
@@ -81,7 +81,7 @@ export default function Home() {
 										Go to Feed
 									</button>
 								) : (
-									<div>
+									<div className = "flex flex-col gap-3">
 										<p className="mb-1 text-center font-serif text-sm text-slate-400">
 											Choose a cozy way to join/login
 										</p>
