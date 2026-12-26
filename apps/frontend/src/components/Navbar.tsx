@@ -80,11 +80,16 @@ export default function Navbar() {
 				</nav>
 			) : (
 				<nav className="bg-slate-950/95 border-r-2 border-r-slate-800 p-4 w-1/6 min-h-screen flex flex-col">
-					<Link to="/">
-						<h1 className="font-semibold mx-3 uppercase text-xl font-playfair text-center text-white">
-							Tale Weaver
-						</h1>
-					</Link>
+					<div>
+						<Link to="/">
+							<h1 className="font-semibold mx-3 uppercase text-2xl font-playfair text-center text-white">
+								Tale Weaver
+							</h1>
+						</Link>
+						<p className="text-slate-300 font-lligat italic text-xs text-center mt-1">
+							a community for role-players
+						</p>
+					</div>
 					<div className="flex flex-col flex-1 items-center justify-center">
 						<ul className="flex flex-col gap-2 uppercase text-base font-semibold w-full">
 							<button
