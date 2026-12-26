@@ -1,4 +1,8 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import StarterForm from "../pages/StarterForm";
+import Starter from "../pages/Starter";
+import Notifications from "../pages/Notifications";
+import AllRolePlayers from "../pages/AllRolePlayers";
 import AllStarters from "../pages/AllStarters";
 import Loading from "./Loading";
 import AuthWrapper from "./middleware/AuthWrapper";
@@ -12,6 +16,10 @@ import useInitializeAuth from "../hooks/useIntializeAuth";
 import { useAuthStore } from "../stores/auth.store";
 import "../css/index.css";
 import Navbar from "./Navbar";
+import LikedAds from "../pages/LikedAds";
+import Inbox from "../pages/Inbox";
+import CharacterBios from "../pages/CharacterBios";
+import WritingSamples from "../pages/WritingSamples";
 
 export default function App() {
 	const { error } = useInitializeAuth();
@@ -35,8 +43,18 @@ export default function App() {
 						<Route path="/all-starters" element={<AllStarters />} />
 						<Route element={<AuthWrapper />}>
 							<Route path="/profile/:username" element={<Profile />} />
+							<Route path="/liked-ads" element={<LikedAds />} />
+							<Route path="/character-bios" element={<CharacterBios />} />
+							<Route path="/writing-samples" element={<WritingSamples />} />
+							<Route path="/starter/new" element={<StarterForm />} />
+							<Route path="/starter/:starterId" element={<Starter />} />
+							<Route path="/starter/:id/edit" element={<StarterForm />} />
+							<Route path="/notifications" element={<Notifications />} />
+							<Route path="/role-players" element={<AllRolePlayers />} />
+							<Route path="/inbox" element={<Inbox />} />
 						</Route>
 					</Route>
+
 					<Route path="/privacy-policy" element={<PrivacyPolicy />} />
 					<Route path="*" element={<NotFound />} />
 				</Routes>
