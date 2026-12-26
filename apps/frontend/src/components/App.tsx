@@ -1,4 +1,6 @@
 import { BrowserRouter, Route, Routes } from "react-router-dom";
+import Guide from "../pages/Guide";
+import FAQ from "../pages/FAQ";
 import StarterForm from "../pages/StarterForm";
 import Starter from "../pages/Starter";
 import Notifications from "../pages/Notifications";
@@ -50,6 +52,8 @@ export default function App() {
 							<Route path="/starter/:starterId" element={<Starter />} />
 							<Route path="/starter/:id/edit" element={<StarterForm />} />
 							<Route path="/notifications" element={<Notifications />} />
+							<Route path="/guide" element={<Guide />} />
+							<Route path="/faq" element={<FAQ />} />
 							<Route path="/role-players" element={<AllRolePlayers />} />
 							<Route path="/inbox" element={<Inbox />} />
 						</Route>
