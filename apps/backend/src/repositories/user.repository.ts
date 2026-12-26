@@ -56,6 +56,7 @@ export class UserRepository {
       .insert(usersTable)
       .values({
         id: user.id,
+        username: user.username,
         first_name: user.first_name,
         last_name: user.last_name,
         email: user.email,
@@ -76,6 +77,7 @@ export class UserRepository {
   //     const [user] = await this.db
   //       .update(usersTable)
   //       .set({
+  //         username: updateData.username,
   //         first_name: updateData.firstName,
   //         last_name: updateData.lastName,
   //         email: updateData.email,
