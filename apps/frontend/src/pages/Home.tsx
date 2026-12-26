@@ -65,18 +65,13 @@ export default function Home() {
 				<div className="flex w-full flex-col lg:w-1/2">
 					<div className="flex min-h-[40rem] items-center justify-center px-6 py-12 sm:px-12 lg:min-h-screen">
 						<div className="relative flex w-full max-w-lg flex-col items-center rounded-3xl border border-white/10 bg-white/[0.055] px-6 py-10 shadow-2xl shadow-black/20 backdrop-blur-sm sm:px-10 sm:py-12">
-							{/* Branding */}
 							<span className="font-playfair mb-5 text-3xl tracking-wide text-indigo-200">
 								TaleWeaver
 							</span>
-
-							{/* Heading */}
 							<h2 className="font-playfair text-center text-4xl leading-[1.18] tracking-tight text-white text-balance">
 								Create stories that are{" "}
 								<em className="text-indigo-200">worth getting lost in.</em>
 							</h2>
-
-							{/* Authentication */}
 							<div className="mt-8 flex w-full max-w-sm flex-col gap-3">
 								{status === "authenticated" ? (
 									<button
@@ -95,8 +90,6 @@ export default function Home() {
 									</div>
 								)}
 							</div>
-
-							{/* Legal disclaimer */}
 							<p className="mt-7 max-w-sm text-center font-serif text-xs leading-relaxed text-slate-400">
 								By continuing, you agree to our{" "}
 								<Link
@@ -118,7 +111,6 @@ export default function Home() {
 					</div>
 				</div>
 			</main>
-
 			<section className="w-full bg-slate-950 px-6 py-20 sm:px-10 lg:px-16 lg:py-24">
 				<div className="mx-auto max-w-6xl">
 					<h2 className="mx-auto max-w-3xl text-balance text-center font-playfair text-4xl leading-tight text-white sm:text-5xl">
