@@ -1,12 +1,62 @@
-import { pgTable, text, timestamp } from 'drizzle-orm/pg-core';
+import {
+  pgTable,
+  text,
+  timestamp,
+  pgEnum,
+  integer,
+  unique,
+} from 'drizzle-orm/pg-core';
 
-export const usersTable = pgTable('users', {
-  id: text('id').primaryKey(),
-  username: text('username').notNull().unique(),
-  first_name: text('first_name').notNull(),
-  last_name: text('last_name').notNull(),
-  email: text('email').notNull(),
-  profile_picture: text('profile_picture').notNull(),
-  created_at: timestamp('created_at').defaultNow(),
-  updated_at: timestamp('updated_at').defaultNow(),
-});
+export const providerEnum = pgEnum('provider', ['google', 'discord']);
+
+export const activityStatusEnum = pgEnum('activity_status', [
+  'online',
+  'offline',
+  'away',
+]);
+
+export const usersTable = pgTable(
+  'users',
+  {
+    id: text('id').primaryKey(),
+    username: text('username').notNull().unique(),
+    first_name: text('first_name').notNull(),
+    last_name: text('last_name').notNull(),
+    email: text('email').notNull(),
+    timezone: text('timezone').notNull(),
+    age: text('age'),
+    gender: text('gender'),
+    biography: text('biography').default('').notNull(),
+    provider: providerEnum('provider').notNull(),
+    provider_id: text('provider_id').notNull(),
+    activity_status: activityStatusEnum('activity_status')
+      .default('offline')
+      .notNull(),
+    activity_status_text: text('activity_status_text'),
+    followers_count: integer('followers_count').default(0).notNull(),
+    following_count: integer('following_count').default(0).notNull(),
+    profile_picture: text('profile_picture'),
+    last_active_at: timestamp('last_active_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+    created_at: timestamp('created_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+    updated_at: timestamp('updated_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull()
+      .$onUpdate(() => new Date()),
+  },
+  (table) => [
+    unique('users_provider_identity_unique').on(
+      table.provider,
+      table.provider_id,
+    ),
+  ],
+);
