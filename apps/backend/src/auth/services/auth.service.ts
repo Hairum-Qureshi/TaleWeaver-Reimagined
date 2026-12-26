@@ -1,10 +1,12 @@
 import {
   ForbiddenException,
+  HttpException,
   Inject,
   Injectable,
   NotFoundException,
   UnauthorizedException,
 } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import { HttpService } from '@nestjs/axios';
 import type { Response } from 'express';
 import { UserRepository } from 'src/repositories/user.repository';
@@ -29,13 +31,14 @@ export class AuthService {
     @Inject(CACHE_MANAGER) private cacheManager: Cache,
     private cookieService: CookieService,
     private httpService: HttpService,
+    private configService: ConfigService,
   ) {}
 
-  private configureTokenCookies = async (
+  private async configureTokenCookies(
     res: Response,
     userId: string,
     email: string,
-  ) => {
+  ) {
     const { accessToken, refreshToken } =
       await this.tokensService.generateTokens(userId, email);
 
@@ -44,10 +47,38 @@ export class AuthService {
     await this.tokensService.setRefreshToken(userId, sid, refreshToken);
 
     this.cookieService.setAuthCookies(res, refreshToken, accessToken, sid);
-  };
+  }
+
+  private async createUser(
+    res: Response,
+    username: string,
+    avatar: string,
+    email: string,
+    global_name: string,
+    last_name: string,
+  ) {
+    const snowflake = new SnowflakeId({
+      mid: 42,
+      offset: (2026 - 1970) * 31536000 * 1000,
+    });
+
+    const createdUser = await this.userRepository.createUser({
+      id: snowflake.generate(),
+      username: username,
+      first_name: global_name,
+      last_name: last_name,
+      email,
+      profile_picture: avatar,
+      created_at: new Date(),
+      updated_at: new Date(),
+    });
+
+    await this.configureTokenCookies(res, createdUser.id, createdUser.email);
+  }
 
   async googleAuth(accessToken: string, res: Response) {
     const response = await firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
       this.httpService.get('https://www.googleapis.com/oauth2/v3/userinfo', {
         headers: {
           Authorization: `Bearer ${accessToken}`,
@@ -78,22 +109,86 @@ export class AuthService {
       return;
     }
 
-    const snowflake = new SnowflakeId({
-      mid: 42,
-      offset: (2026 - 1970) * 31536000 * 1000,
-    });
-
-    const createdUser = await this.userRepository.createUser({
-      id: snowflake.generate(),
-      first_name: given_name,
-      last_name: family_name,
+    const username = email.split('@')[0]; // temp username
+    await this.createUser(
+      res,
+      username,
+      picture,
       email,
-      profile_picture: picture,
-      created_at: new Date(),
-      updated_at: new Date(),
-    });
+      given_name,
+      family_name,
+    );
+  }
 
-    await this.configureTokenCookies(res, createdUser.id, createdUser.email);
+  async discordAuth(code: string, res: Response) {
+    const formData = new URLSearchParams();
+    formData.append(
+      'client_id',
+      this.configService.get<string>('DISCORD_CLIENT_ID') || '',
+    );
+    formData.append(
+      'client_secret',
+      this.configService.get<string>('DISCORD_CLIENT_SECRET') || '',
+    );
+    formData.append('grant_type', 'authorization_code');
+    formData.append('code', code);
+    formData.append(
+      'redirect_uri',
+      this.configService.get<string>('DISCORD_REDIRECT_URI') || '',
+    );
+
+    const response = await firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      this.httpService.post(
+        'https://discord.com/api/v10/oauth2/token',
+        formData,
+        {
+          headers: {
+            'Content-Type': 'application/x-www-form-urlencoded',
+          },
+        },
+      ),
+    );
+
+    if (!response.data)
+      throw new HttpException('Failed to get Discord access token', 500);
+
+    const accessToken = response.data.access_token;
+
+    const userInfo = await firstValueFrom(
+      // eslint-disable-next-line @typescript-eslint/no-unsafe-argument
+      this.httpService.get('https://discord.com/api/v10/users/@me', {
+        headers: {
+          Authorization: `Bearer ${accessToken}`,
+        },
+      }),
+    );
+
+    const { username, avatar, email, global_name } = userInfo.data;
+
+    const user = await this.userRepository.findUserByEmail(email as string);
+
+    if (user) {
+      await this.configureTokenCookies(res, user.id, user.email);
+      return {
+        url: this.configService.get('FRONTEND_URL'),
+        statusCode: 302,
+      };
+    }
+
+    await this.createUser(
+      res,
+      username as string,
+      avatar as string,
+      email as string,
+      global_name as string,
+      '',
+    );
+
+    return {
+      url: this.configService.get('FRONTEND_URL'),
+      statusCode: 302,
+    };
   }
 
   async refreshTokens(
