@@ -15,6 +15,13 @@
       "when": 1798250025806,
       "tag": "0001_round_earthquake",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1798258345175,
+      "tag": "0002_greedy_argent",
+      "breakpoints": true
     }
   ]
 }
