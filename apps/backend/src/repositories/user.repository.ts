@@ -51,7 +51,17 @@ export class UserRepository {
     });
   }
 
-  async createUser(user: UserPayload): Promise<UserPayload> {
+  async createUser(user: {
+    id: string;
+    username: string;
+    first_name: string;
+    last_name: string;
+    email: string;
+    profile_picture: string | null;
+    provider: 'google' | 'discord';
+    timezone: string;
+    provider_id: string;
+  }): Promise<UserPayload> {
     const [result] = await this.db
       .insert(usersTable)
       .values({
@@ -61,8 +71,9 @@ export class UserRepository {
         last_name: user.last_name,
         email: user.email,
         profile_picture: user.profile_picture,
-        created_at: user.created_at,
-        updated_at: user.updated_at,
+        provider: user.provider,
+        timezone: user.timezone,
+        provider_id: user.provider_id,
       })
       .returning();
 
@@ -81,6 +92,16 @@ export class UserRepository {
   //         first_name: updateData.firstName,
   //         last_name: updateData.lastName,
   //         email: updateData.email,
+  //         activity_status: updateData.activity_status,
+  //         provider: updateData.provider,
+  //         followers_count: updateData.followers_count,
+  //         following_count: updateData.following_count,
+  //         biography: updateData.biography,
+  //         timezone: updateData.timezone,
+  //         age: updateData.age,
+  //         provider_id: updateData.provider_id,
+  //         activity_status_text: updateData.activity_status_text,
+  //         gender: updateData.gender,
   //         profile_picture: updateData.profilePicture,
   //         updatedAt: new Date(),
   //       })
