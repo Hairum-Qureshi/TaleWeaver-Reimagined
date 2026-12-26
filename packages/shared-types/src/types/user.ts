@@ -10,10 +10,10 @@ type UserPayload = {
 	following_count: number;
 	biography: string;
 	timezone: string;
-	age: string;
+	age: string | null;
 	provider_id: string;
 	activity_status_text: string | null;
-	gender: string;
+	gender: string | null;
 	profile_picture: string | null;
 	last_active_at: Date | null;
 	created_at: Date;
