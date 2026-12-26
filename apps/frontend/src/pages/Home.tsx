@@ -63,8 +63,8 @@ export default function Home() {
 					</div>
 				</div>
 				<div className="flex w-full flex-col lg:w-1/2">
-					<div className="flex min-h-[40rem] items-center justify-center px-6 py-12 sm:px-12 lg:min-h-screen">
-						<div className="relative flex w-full max-w-lg flex-col items-center rounded-3xl border border-white/10 bg-white/[0.055] px-6 py-10 shadow-2xl shadow-black/20 backdrop-blur-sm sm:px-10 sm:py-12">
+					<div className="flex min-h-160 items-center justify-center px-6 py-12 sm:px-12 lg:min-h-screen">
+						<div className="relative flex w-full max-w-lg flex-col items-center rounded-3xl border border-white/10 bg-white/5.5 px-6 py-10 shadow-2xl shadow-black/20 backdrop-blur-sm sm:px-10 sm:py-12">
 							<span className="font-playfair mb-5 text-3xl tracking-wide text-indigo-200">
 								TaleWeaver
 							</span>
