@@ -1,5 +1,6 @@
 import { ApiProperty } from '@nestjs/swagger';
 import { ArrayMaxSize, IsArray, IsOptional, IsString } from 'class-validator';
+import { SanitizeMarkdown } from 'src/decorators/sanitize-markdown.decorator';
 
 export class CreateStarterResponseDto {
   @ApiProperty({
@@ -14,6 +15,7 @@ export class CreateStarterResponseDto {
     example: 'Once upon a time in a faraway land...',
   })
   @IsString()
+  @SanitizeMarkdown()
   content!: string;
 
   @ApiProperty({

@@ -1,7 +1,9 @@
 import { ArrayMaxSize, IsArray, IsOptional, IsString } from 'class-validator';
+import { SanitizeMarkdown } from 'src/decorators/sanitize-markdown.decorator';
 
 export class CreateStarterDto {
   @IsString()
+  @SanitizeMarkdown()
   content!: string;
 
   @IsOptional()
