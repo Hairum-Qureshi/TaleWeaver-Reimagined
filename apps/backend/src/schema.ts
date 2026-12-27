@@ -60,3 +60,38 @@ export const usersTable = pgTable(
     ),
   ],
 );
+
+export const templatesTable = pgTable('templates', {
+  id: text('id').primaryKey(),
+  title: text('title').notNull().unique(),
+  creator_id: text('creator_id')
+    .notNull()
+    .references(() => usersTable.id),
+  template: text('template').notNull(),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
+
+export const starterTable = pgTable('starter', {
+  id: text('id').primaryKey(),
+  content: text('content').notNull(),
+  hashTags: text('hashTags').array(),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
