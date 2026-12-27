@@ -8,6 +8,7 @@ type UserPayload = {
 	provider: "google" | "discord";
 	followers_count: number;
 	following_count: number;
+	starters_count: number;
 	biography: string;
 	timezone: string;
 	age: string | null;
