@@ -23,6 +23,12 @@
 	outline-offset: 2px;
 }
 
+.mdxeditor-select-content [data-highlighted],
+.mdxeditor-select-content [data-state="checked"] {
+	background-color: #112e6e;
+	color: #fff;
+}
+
 .starter-editor .starter-editor-content {
 	min-height: 280px;
 	padding: 0.75rem;
@@ -36,4 +42,13 @@
 
 .starter-editor .starter-editor-content:focus {
 	outline: none;
+}
+
+.starter-editor .starter-editor-content ul,
+.starter-editor .starter-editor-content ol {
+	color: #fff;
+}
+
+.starter-editor .starter-editor-content li::marker {
+	color: #fff;
 }
