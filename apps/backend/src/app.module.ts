@@ -5,8 +5,9 @@ import { AuthModule } from './auth/auth.module';
 import { ConfigModule } from '@nestjs/config';
 import { CacheModule } from '@nestjs/cache-manager';
 import { CacheConfig } from './config/cache-config';
-import { StartersModule } from './gateways/starters/starters.module';
+import { StartersModule as GatewaysStartersModule } from './gateways/starters/starters.module';
 import { ConnectionModule } from './gateways/connection.module';
+import { StartersModule } from './starters/starters.module';
 
 @Module({
   imports: [
@@ -17,6 +18,7 @@ import { ConnectionModule } from './gateways/connection.module';
     CacheModule.registerAsync({ ...CacheConfig, isGlobal: true }),
     ConnectionModule,
     StartersModule,
+    GatewaysStartersModule,
   ],
   controllers: [AppController],
   providers: [AppService],
