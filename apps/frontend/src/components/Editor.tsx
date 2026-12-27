@@ -16,16 +16,26 @@ import { useRef, useState } from "react";
 import "@mdxeditor/editor/style.css";
 import "../css/starter-editor.css";
 
-export default function Editor() {
+export default function Editor({
+	setHasText
+}: {
+	setHasText: (hasText: boolean) => void;
+}) {
 	const editorRef = useRef<MDXEditorMethods>(null);
 	const [markdown, setMarkdown] = useState("");
+
+	const handleChange = (value: string) => {
+		setMarkdown(value);
+		setHasText(value.trim().length > 0);
+	};
+
 	return (
 		<div className="overflow-hidden rounded-md border border-slate-700 bg-slate-950/40 transition-colors focus-within:border-slate-400">
 			<MDXEditor
 				ref={editorRef}
 				className="starter-editor dark-theme"
 				markdown={markdown}
-				onChange={setMarkdown}
+				onChange={handleChange}
 				contentEditableClassName="starter-editor-content prose prose-sm prose-invert max-w-none"
 				placeholder="Start writing your starter..."
 				plugins={[
