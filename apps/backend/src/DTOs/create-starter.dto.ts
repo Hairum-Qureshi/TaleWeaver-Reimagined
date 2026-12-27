@@ -10,7 +10,7 @@ import { SanitizeMarkdown } from 'src/decorators/sanitize-markdown.decorator';
 export class CreateStarterDto {
   @IsString()
   @SanitizeMarkdown()
-  @MaxLength(2000)
+  @MaxLength(10000)
   content!: string;
 
   @IsOptional()
