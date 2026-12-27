@@ -14,6 +14,11 @@ import {
 
 const navLinks = [
 	{
+		to: "/all-starters",
+		label: "Role-Play Ads",
+		icon: FaBookOpen
+	},
+	{
 		to: "/notifications",
 		label: "Notifications",
 		icon: FaBell
@@ -33,11 +38,6 @@ const navLinks = [
 		to: "/writing-samples",
 		label: "Writing Samples",
 		icon: FaPenNib
-	},
-	{
-		to: "/all-starters",
-		label: "Role-Play Ads",
-		icon: FaBookOpen
 	},
 	{
 		to: "/faq",
