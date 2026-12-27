@@ -16,6 +16,15 @@
 	min-height: 2rem;
 	border-radius: 0.25rem;
 	cursor: pointer;
+	transition: background-color 150ms ease;
+}
+
+.starter-editor .starter-editor-toolbar [data-toolbar-item]:hover,
+.starter-editor .starter-editor-toolbar [data-toolbar-item]:active,
+.starter-editor .starter-editor-toolbar [data-toolbar-item][aria-pressed="true"],
+.starter-editor .starter-editor-toolbar [data-toolbar-item][data-state="on"] {
+	background-color: #112e6e;
+	color: #fff;
 }
 
 .starter-editor .starter-editor-toolbar [data-toolbar-item]:focus-visible {
