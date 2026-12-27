@@ -22,6 +22,7 @@ import LikedAds from "../pages/LikedAds";
 import Inbox from "../pages/Inbox";
 import CharacterBios from "../pages/CharacterBios";
 import WritingSamples from "../pages/WritingSamples";
+import Templates from "../pages/Templates";
 
 export default function App() {
 	const { error } = useInitializeAuth();
@@ -54,6 +55,7 @@ export default function App() {
 							<Route path="/notifications" element={<Notifications />} />
 							<Route path="/guide" element={<Guide />} />
 							<Route path="/faq" element={<FAQ />} />
+							<Route path="/created-templates" element={<Templates />} />
 							<Route path="/role-players" element={<AllRolePlayers />} />
 							<Route path="/inbox" element={<Inbox />} />
 						</Route>
