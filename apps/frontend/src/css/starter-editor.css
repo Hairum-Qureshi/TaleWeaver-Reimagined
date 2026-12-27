@@ -1,0 +1,39 @@
+.starter-editor {
+	--basePageBg: #0f172a;
+}
+
+.starter-editor .starter-editor-toolbar {
+	position: static;
+	gap: 0.25rem;
+	padding: 0.25rem 0.5rem;
+	border-bottom: 1px solid #334155;
+	border-radius: 0;
+	background: rgb(15 23 42 / 60%);
+}
+
+.starter-editor .starter-editor-toolbar [data-toolbar-item] {
+	min-width: 2rem;
+	min-height: 2rem;
+	border-radius: 0.25rem;
+	cursor: pointer;
+}
+
+.starter-editor .starter-editor-toolbar [data-toolbar-item]:focus-visible {
+	outline: 2px solid #64748b;
+	outline-offset: 2px;
+}
+
+.starter-editor .starter-editor-content {
+	min-height: 280px;
+	padding: 0.75rem;
+	font-size: 1rem;
+	line-height: 1.6;
+}
+
+.starter-editor .starter-editor-content:not([contenteditable]) {
+	color: #94a3b8;
+}
+
+.starter-editor .starter-editor-content:focus {
+	outline: none;
+}
