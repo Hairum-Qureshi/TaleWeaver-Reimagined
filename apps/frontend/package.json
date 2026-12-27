@@ -11,6 +11,7 @@
 		"generate:api": "orval --config orval.config.ts"
 	},
 	"dependencies": {
+		"@mdxeditor/editor": "^5.0.4",
 		"@react-oauth/google": "^0.13.5",
 		"@repo/shared-types": "*",
 		"@tailwindcss/vite": "^4.1.18",
