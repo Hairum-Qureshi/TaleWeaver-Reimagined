@@ -5,6 +5,7 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  MinLength,
 } from 'class-validator';
 import { SanitizeMarkdown } from 'src/decorators/sanitize-markdown.decorator';
 
@@ -21,7 +22,8 @@ export class CreateStarterResponseDto {
     example: 'Once upon a time in a faraway land...',
   })
   @IsString()
-  @MaxLength(10000)
+  @MaxLength(6000)
+  @MinLength(100)
   @SanitizeMarkdown()
   content!: string;
 

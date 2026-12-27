@@ -4,13 +4,15 @@ import {
   IsOptional,
   IsString,
   MaxLength,
+  MinLength,
 } from 'class-validator';
 import { SanitizeMarkdown } from 'src/decorators/sanitize-markdown.decorator';
 
 export class CreateStarterDto {
   @IsString()
   @SanitizeMarkdown()
-  @MaxLength(10000)
+  @MaxLength(6000)
+  @MinLength(100)
   content!: string;
 
   @IsOptional()
