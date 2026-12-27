@@ -36,6 +36,7 @@ export const usersTable = pgTable(
     followers_count: integer('followers_count').default(0).notNull(),
     following_count: integer('following_count').default(0).notNull(),
     profile_picture: text('profile_picture'),
+    starters_count: integer('starters_count').default(0).notNull(),
     last_active_at: timestamp('last_active_at', {
       withTimezone: true,
     })
