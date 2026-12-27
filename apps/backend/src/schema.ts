@@ -81,7 +81,7 @@ export const templatesTable = pgTable('templates', {
     .notNull(),
 });
 
-export const starterTable = pgTable('starter', {
+export const starterTable = pgTable('starters', {
   id: text('id').primaryKey(),
   content: text('content').notNull(),
   hash_tags: text('hash_tags').array(),
