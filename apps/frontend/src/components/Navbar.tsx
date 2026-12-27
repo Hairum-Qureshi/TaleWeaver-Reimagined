@@ -49,6 +49,11 @@ const navLinks = [
 		label: "Guide",
 		icon: FaBookOpen
 	},
+	{
+		to: "/created-templates",
+		label: "Templates",
+		icon: FaBookOpen
+	},
 	{ to: "/inbox", label: "Inbox", icon: FaInbox, needsAuth: true }
 ];
 
