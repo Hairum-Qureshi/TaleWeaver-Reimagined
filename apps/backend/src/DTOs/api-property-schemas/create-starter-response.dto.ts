@@ -1,0 +1,50 @@
+import { ApiProperty } from '@nestjs/swagger';
+import { ArrayMaxSize, IsArray, IsOptional, IsString } from 'class-validator';
+
+export class CreateStarterResponseDto {
+  @ApiProperty({
+    description: 'User ID',
+    example: '9zbo3ag6xz2may2',
+  })
+  @IsString()
+  id!: string;
+
+  @ApiProperty({
+    description: 'Starter content',
+    example: 'Once upon a time in a faraway land...',
+  })
+  @IsString()
+  content!: string;
+
+  @ApiProperty({
+    description:
+      'Character ID associated with the starter (can be null if no character is associated)',
+    example: 'char_0abl4ag6yz5zax5 OR null',
+  })
+  @IsOptional()
+  @IsString()
+  characterId!: string;
+
+  @ApiProperty({
+    description: 'Starter tags',
+    example: ['fantasy', 'sci-fi'],
+  })
+  @IsArray()
+  @ArrayMaxSize(5)
+  @IsString({ each: true })
+  tags!: string[];
+
+  @ApiProperty({
+    description: 'Created at timestamp',
+    example: '2024-06-01T12:00:00Z',
+  })
+  @IsString()
+  created_at!: string;
+
+  @ApiProperty({
+    description: 'Updated at timestamp',
+    example: '2024-06-01T12:00:00Z',
+  })
+  @IsString()
+  updated_at!: string;
+}
