@@ -84,7 +84,7 @@ export const templatesTable = pgTable('templates', {
 export const starterTable = pgTable('starters', {
   id: text('id').primaryKey(),
   content: text('content').notNull(),
-  hash_tags: text('hash_tags').array(),
+  tags: text('tags').array(),
   owner_id: text('owner_id')
     .notNull()
     .references(() => usersTable.id),
