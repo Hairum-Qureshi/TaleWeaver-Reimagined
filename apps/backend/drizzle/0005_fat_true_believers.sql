@@ -1,0 +1,1 @@
+ALTER TABLE "users" ADD COLUMN "starters_count" integer DEFAULT 0 NOT NULL;
