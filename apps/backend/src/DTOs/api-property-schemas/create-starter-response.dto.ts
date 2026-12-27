@@ -21,7 +21,7 @@ export class CreateStarterResponseDto {
     example: 'Once upon a time in a faraway land...',
   })
   @IsString()
-  @MaxLength(1000)
+  @MaxLength(2000)
   @SanitizeMarkdown()
   content!: string;
 
