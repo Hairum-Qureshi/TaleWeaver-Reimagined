@@ -29,12 +29,12 @@ const notAllowedInStarters = [
 export default function StarterRules() {
 	return (
 		<aside className="sticky top-5 self-start h-fit w-1/2 rounded-md border border-slate-700 bg-slate-900/90 p-5">
-			<h1 className="flex items-center font-playfair text-xl">
+			<h1 className="flex items-center font-doppio text-xl">
 				<IoIosInformationCircleOutline className="mr-2 inline-block" />
 				Starter Rules
 			</h1>
 
-			<p className="my-3 text-sm font-lligat text-slate-400">
+			<p className="my-3 text-sm font-doppio text-slate-400">
 				Please read through this information carefully before creating your
 				starter to ensure it's compliant with the starter guidelines.
 			</p>
@@ -43,12 +43,12 @@ export default function StarterRules() {
 				<div>
 					<div className="mb-2 flex items-center gap-2">
 						<FaRegCheckCircle className="text-green-500" />
-						<h2 className="font-playfair text-lg font-medium text-slate-200">
+						<h2 className="font-doppio text-lg font-medium text-slate-200">
 							Allowed in your starters
 						</h2>
 					</div>
 
-					<ul className="ml-6 list-disc space-y-1 font-lligat text-base text-slate-300">
+					<ul className="ml-6 list-disc space-y-1 font-doppio text-base text-slate-300">
 						{allowedInStarters.map((item, index) => (
 							<li key={index}>{item}</li>
 						))}
@@ -57,12 +57,12 @@ export default function StarterRules() {
 				<div>
 					<div className="mb-2 flex items-center gap-2">
 						<IoMdCloseCircleOutline className="text-xl text-red-500" />
-						<h2 className="font-playfair text-lg font-medium text-slate-200">
+						<h2 className="font-doppio text-lg font-medium text-slate-200">
 							Not allowed in your starters
 						</h2>
 					</div>
 
-					<ul className="ml-6 list-disc space-y-1 font-lligat text-base text-slate-300">
+					<ul className="ml-6 list-disc space-y-1 font-doppio text-base text-slate-300">
 						{notAllowedInStarters.map((item, index) => (
 							<li key={index}>{item}</li>
 						))}
