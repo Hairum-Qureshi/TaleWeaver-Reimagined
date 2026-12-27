@@ -5,6 +5,7 @@ import { DocumentBuilder, SwaggerModule } from '@nestjs/swagger';
 import cookieParser from 'cookie-parser';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { ConfigService } from '@nestjs/config';
+import { SocketIOAdapter } from './gateways/adapters/socketIOAdapter';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -38,6 +39,8 @@ async function bootstrap() {
       });
     SwaggerModule.setup('api', app, documentFactory);
   }
+
+  app.useWebSocketAdapter(new SocketIOAdapter(app));
 
   await app.listen(PORT);
 
