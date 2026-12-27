@@ -1,0 +1,1 @@
+ALTER TABLE "starters" RENAME COLUMN "hash_tags" TO "tags";
