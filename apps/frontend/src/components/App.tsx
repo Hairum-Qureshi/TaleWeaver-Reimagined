@@ -14,8 +14,8 @@ import NotFound from "../pages/NotFound";
 import TermsOfService from "../pages/TermsOfService";
 import PrivacyPolicy from "../pages/PrivacyPolicy";
 import { GoogleOAuthProvider } from "@react-oauth/google";
-import useInitializeAuth from "../hooks/useIntializeAuth";
 import { useAuthStore } from "../stores/auth.store";
+import { useEffect } from "react";
 import "../css/index.css";
 import Navbar from "./Navbar";
 import LikedAds from "../pages/LikedAds";
@@ -23,10 +23,26 @@ import Inbox from "../pages/Inbox";
 import CharacterBios from "../pages/CharacterBios";
 import WritingSamples from "../pages/WritingSamples";
 import Templates from "../pages/Templates";
+import useSocketStore from "../stores/socket.store";
+import { useCurrentUser } from "../hooks/useCurrentUser";
+import useInitializeAuth from "../hooks/useIntializeAuth";
 
 export default function App() {
 	const { error } = useInitializeAuth();
 	const status = useAuthStore(state => state.status);
+	const connectSocket = useSocketStore(state => state.connectSocket);
+	const disconnectSocket = useSocketStore(state => state.disconnectSocket);
+	const { data: user } = useCurrentUser(status === "authenticated");
+
+	useEffect(() => {
+		if (!user) return;
+
+		connectSocket(user.id);
+
+		return () => {
+			disconnectSocket();
+		};
+	}, [user]);
 
 	if (status === "initializing") {
 		if (error) return <p>Unable to verify your session. Please reload.</p>;
