@@ -83,7 +83,10 @@ export const templatesTable = pgTable('templates', {
 export const starterTable = pgTable('starter', {
   id: text('id').primaryKey(),
   content: text('content').notNull(),
-  hashTags: text('hashTags').array(),
+  hash_tags: text('hash_tags').array(),
+  owner_id: text('owner_id')
+    .notNull()
+    .references(() => usersTable.id),
   created_at: timestamp('created_at', {
     withTimezone: true,
   })
