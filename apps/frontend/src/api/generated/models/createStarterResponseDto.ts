@@ -10,6 +10,8 @@ export interface CreateStarterResponseDto {
   id: string;
   /** Starter content */
   content: string;
+  /** Character ID associated with the starter (can be null if no character is associated) */
+  characterId: string;
   /** Starter tags */
   tags: string[];
   /** Created at timestamp */
