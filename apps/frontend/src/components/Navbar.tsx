@@ -142,7 +142,7 @@ export default function Navbar() {
 				</nav>
 			)}
 			<div className="flex-1 bg-linear-to-bl from-gray-950 to-blue-950">
-				<main className="bg-black/30 h-full text-white p-20">
+				<main className="bg-black/30 overflow-y-scroll h-full text-white p-20">
 					<Outlet />
 				</main>
 			</div>
