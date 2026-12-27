@@ -99,7 +99,7 @@ export default function Navbar() {
 						<ul className="flex flex-col gap-2 uppercase text-base font-semibold w-full">
 							<button
 								onClick={() => navigate("/starter/new")}
-								className="flex items-center my-2 px-1 py-1.5 justify-center text-lg font-lligat text-slate-300 hover:text-white rounded-md bg-sky-700 hover:bg-sky-600 hover:cursor-pointer"
+								className="flex items-center my-2 px-1 py-1.5 justify-center text-lg font-lligat text-white hover:text-white rounded-md bg-sky-500/90 hover:bg-sky-600 hover:cursor-pointer"
 							>
 								Create Starter
 							</button>
