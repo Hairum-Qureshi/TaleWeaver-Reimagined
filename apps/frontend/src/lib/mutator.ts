@@ -2,12 +2,15 @@ import type { AxiosRequestConfig, AxiosError } from "axios";
 import { api } from "./api";
 
 export const customInstance = async <T>(
-	config: AxiosRequestConfig,
-	options?: AxiosRequestConfig
+	url: string,
+	options?: AxiosRequestConfig & { body?: string }
 ): Promise<T> => {
+	const { body, ...config } = options ?? {};
+
 	const { data } = await api.request<T>({
 		...config,
-		...options
+		url,
+		data: body
 	});
 
 	return data;
