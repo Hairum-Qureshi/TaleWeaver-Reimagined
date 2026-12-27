@@ -8,7 +8,7 @@ const allowedInStarters = [
 	"Romance between adult characters, if it isn't sexual",
 	"Starters looking for someone to role-play with",
 	"Introductions, story hooks, character bios, and world building",
-	"Notes on writing style, reply length, pronouns, or time zone",
+	"Notes on writing style, reply length, preferred role-play partner gender, or time zone",
 	"Genre & fandom tags",
 	"Spelling, grammar, or translation tools for your own words"
 ];
