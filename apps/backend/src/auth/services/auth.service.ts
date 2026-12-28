@@ -212,7 +212,7 @@ export class AuthService {
       }
       await this.configureTokenCookies(res, user.id, user.email);
       return {
-        url: this.configService.get('FRONTEND_URL'),
+        url: `${this.configService.get('FRONTEND_URL')}/all-starters`,
         statusCode: 302,
       };
     }
