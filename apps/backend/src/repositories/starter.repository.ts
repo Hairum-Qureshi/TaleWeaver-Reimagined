@@ -13,21 +13,11 @@ export class StarterRepository {
     @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {}
 
-  //   private async invalidateUserCaches(id: string) {
-  //     await Promise.all([
-  //       this.cacheManager.del(`user:${id}`),
-  //       this.cacheManager.del('users:all'),
-  //     ]);
-  //   }
-
-  //   async getAllUsers() {
-  //     return await this.db.query.usersTable.findMany({
-  //       columns: {
-  //         password: false,
-  //       },
-  //       orderBy: (users, { desc }) => [desc(users.createdAt)],
-  //     });
-  //   }
+  async getAllStarters() {
+    return await this.db.query.startersTable.findMany({
+      orderBy: (starters, { desc }) => [desc(starters.created_at)],
+    });
+  }
 
   async getStarterById(id: string) {
     return await this.db.query.startersTable.findFirst({
@@ -86,19 +76,6 @@ export class StarterRepository {
   //         profile_picture: updateData.profilePicture,
   //         updatedAt: new Date(),
   //       })
-  //       .where(eq(usersTable.id, id))
-  //       .returning(nonPasswordColumns);
-
-  //     await this.invalidateUserCaches(id);
-  //     return user;
-  //   }
-
-  //   async deleteUser(id: string): Promise<SafeUser> {
-  //     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  //     const { password, ...nonPasswordColumns } = getTableColumns(usersTable);
-
-  //     const [user] = await this.db
-  //       .delete(usersTable)
   //       .where(eq(usersTable.id, id))
   //       .returning(nonPasswordColumns);
 
