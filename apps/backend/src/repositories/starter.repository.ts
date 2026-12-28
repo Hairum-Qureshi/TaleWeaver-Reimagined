@@ -16,6 +16,15 @@ export class StarterRepository {
   async getAllStarters() {
     return await this.db.query.startersTable.findMany({
       orderBy: (starters, { desc }) => [desc(starters.created_at)],
+      with: {
+        owner: {
+          columns: {
+            id: true,
+            username: true,
+            profile_picture: true,
+          },
+        },
+      },
     });
   }
 
