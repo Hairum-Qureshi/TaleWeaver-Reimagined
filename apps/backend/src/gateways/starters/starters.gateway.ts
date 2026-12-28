@@ -8,8 +8,7 @@ export class StartersGateway {
   server!: Server;
 
   // Emit a new starter to all connected clients
-  emitNewStarter(starter: StarterWithOwner) {
-    this.server.emit('starter:created', starter);
-    console.log('Emitted', starter);
+  emitNewStarter() {
+    this.server.emit('starter:created');
   }
 }
