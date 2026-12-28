@@ -48,7 +48,8 @@ export class TokensService {
         refreshTokenHash,
         userId,
       },
-      this.configService.get<number>('JWT_REFRESH_EXPIRY'), // TTL for the refresh token in milliseconds (1 week)
+      // Env values are strings, and the cache silently skips expiry for a non-number TTL
+      Number(this.configService.getOrThrow('JWT_REFRESH_EXPIRY')), // milliseconds (1 week)
     );
   }
 
