@@ -1,9 +1,13 @@
 import { useGetAllStarters } from "../api/generated";
 import UserStarter from "../components/UserStarter";
 import { Link } from "react-router-dom";
+import { useCurrentUser } from "../hooks/useCurrentUser";
+import { useAuthStore } from "../stores/auth.store";
 
 export default function AllStarters() {
 	const { data: starters, isLoading } = useGetAllStarters();
+	const status = useAuthStore(state => state.status);
+	const { data: user } = useCurrentUser(status === "authenticated");
 
 	// TODO - need to handle showing any attached characters that are apart of each starter (if any)
 	// TODO - add pagination or infinite scrolling for starters list
@@ -25,7 +29,11 @@ export default function AllStarters() {
 					</p>
 				) : starters?.length ? (
 					starters.map(starter => (
-						<UserStarter key={starter.id} starter={starter} />
+						<UserStarter
+							key={starter.id}
+							starter={starter}
+							owner={starter.owner_id === user?.id}
+						/>
 					))
 				) : (
 					<p className="text-slate-500 text-center font-doppio my-10">
