@@ -35,7 +35,7 @@ export class StartersService {
       userId,
     });
 
-    if (starter) this.startersGateway.emitNewStarter(starter);
+    if (starter) this.startersGateway.emitNewStarter();
     return starter;
   }
 
