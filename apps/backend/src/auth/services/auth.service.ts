@@ -272,6 +272,7 @@ export class AuthService {
       response,
       tokens.refreshToken,
       tokens.accessToken,
+      sid,
     );
 
     return { message: 'Tokens refreshed successfully' };
