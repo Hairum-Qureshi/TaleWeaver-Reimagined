@@ -98,7 +98,7 @@ export const charactersTable = pgTable('characters', {
   creator_id: text('creator_id')
     .notNull()
     .references(() => usersTable.id),
-  gender: text('gender'),
+  gender: text('gender').notNull(),
   personality: text('personality'),
   traits: text('traits'),
   likes: text('likes'),
@@ -124,6 +124,7 @@ export const startersTable = pgTable('starters', {
     .notNull()
     .references(() => usersTable.id),
   character_id: text('character_id').references(() => charactersTable.id),
+  num_likes: integer('num_likes').default(0).notNull(),
   created_at: timestamp('created_at', {
     withTimezone: true,
   })
