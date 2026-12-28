@@ -5,6 +5,7 @@ import {
   pgEnum,
   integer,
   unique,
+  boolean,
 } from 'drizzle-orm/pg-core';
 
 export const providerEnum = pgEnum('provider', ['google', 'discord']);
@@ -13,6 +14,11 @@ export const activityStatusEnum = pgEnum('activity_status', [
   'online',
   'offline',
   'away',
+]);
+
+export const originalOrCanonEnum = pgEnum('original_or_canon', [
+  'original',
+  'canon',
 ]);
 
 export const usersTable = pgTable(
@@ -81,10 +87,23 @@ export const templatesTable = pgTable('templates', {
     .notNull(),
 });
 
-// TODO - CREATE CHARACTER RELATIONSHIPS AND ADDITIONAL FIELDS IF NEEDED
 export const charactersTable = pgTable('characters', {
   id: text('id').primaryKey(),
   name: text('name').notNull().unique(),
+  picture: text('picture').notNull(),
+  show_on_profile: boolean('show_on_profile').default(true).notNull(),
+  about_me: text('about_me').default('').notNull(),
+  original_or_canon: originalOrCanonEnum('original_or_canon').notNull(),
+  fandom: text('fandom'),
+  creator_id: text('creator_id')
+    .notNull()
+    .references(() => usersTable.id),
+  gender: text('gender'),
+  personality: text('personality'),
+  traits: text('traits'),
+  likes: text('likes'),
+  dislikes: text('dislikes'),
+  hobbies: text('hobbies'),
   created_at: timestamp('created_at', {
     withTimezone: true,
   })
