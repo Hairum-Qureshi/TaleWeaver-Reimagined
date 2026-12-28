@@ -4,5 +4,6 @@ import { StartersGateway } from './starters.gateway';
 
 @Module({
   providers: [StartersGateway, StartersService],
+  exports: [StartersGateway],
 })
 export class StartersModule {}
