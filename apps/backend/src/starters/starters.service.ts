@@ -2,10 +2,14 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { CreateStarterDto } from 'src/DTOs/create-starter.dto';
 import { StarterRepository } from '../repositories/starter.repository';
 import SnowflakeId from 'snowflake-id';
+import { StartersGateway } from 'src/gateways/starters/starters.gateway';
 
 @Injectable()
 export class StartersService {
-  constructor(private readonly starterRepository: StarterRepository) {}
+  constructor(
+    private readonly starterRepository: StarterRepository,
+    private readonly startersGateway: StartersGateway,
+  ) {}
 
   async createStarter(createStarterDto: CreateStarterDto, userId: string) {
     const snowflake = new SnowflakeId({
@@ -25,11 +29,14 @@ export class StartersService {
         );
     }
 
-    return this.starterRepository.createStarter({
+    const starter = await this.starterRepository.createStarter({
       ...createStarterDto,
       id: snowflake.generate(),
       userId,
     });
+
+    if (starter) this.startersGateway.emitNewStarter(starter);
+    return starter;
   }
 
   async getAllStarters() {
