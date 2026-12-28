@@ -38,6 +38,13 @@ export class CreateStarterResponseDto {
   character_id!: string;
 
   @ApiProperty({
+    description: 'Owner ID of the starter',
+    example: '9zbo3ag6xz2may2',
+  })
+  @IsString()
+  owner_id!: string;
+
+  @ApiProperty({
     description: 'Starter tags',
     example: ['fantasy', 'sci-fi'],
   })
