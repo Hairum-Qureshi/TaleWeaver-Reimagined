@@ -1,3 +1,4 @@
+import { relations } from 'drizzle-orm';
 import {
   pgTable,
   text,
@@ -136,3 +137,10 @@ export const startersTable = pgTable('starters', {
     .defaultNow()
     .notNull(),
 });
+
+export const startersRelations = relations(startersTable, ({ one }) => ({
+  owner: one(usersTable, {
+    fields: [startersTable.owner_id],
+    references: [usersTable.id],
+  }),
+}));
