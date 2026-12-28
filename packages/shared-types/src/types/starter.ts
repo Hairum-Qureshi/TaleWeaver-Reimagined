@@ -1,4 +1,4 @@
-export type StarterPayload = {
+export type Starter = {
 	id: string;
 	content: string;
 	character_id: string | null;
