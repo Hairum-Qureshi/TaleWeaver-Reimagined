@@ -6,6 +6,7 @@ import type { StarterWithOwner } from "@repo/shared-types";
 import { formatDistanceToNowStrict } from "date-fns";
 import StarterMarkdown from "./StarterMarkdown";
 import { BsArrowReturnRight } from "react-icons/bs";
+import { useAuthStore } from "../stores/auth.store";
 
 export default function UserStarter({
 	starter,
@@ -14,7 +15,7 @@ export default function UserStarter({
 	starter: StarterWithOwner;
 	owner: boolean;
 }) {
-	// TODO - add a respond to starter button
+	const status = useAuthStore(state => state.status);
 
 	return (
 		<div className="w-full border-2 border-slate-600 p-4 rounded-md bg-slate-900/90">
@@ -49,7 +50,6 @@ export default function UserStarter({
 				</div>
 				{starter.tags && (
 					<div>
-						{/* render tags */}
 						{starter.tags?.map(tag => (
 							<span
 								key={tag}
@@ -61,20 +61,22 @@ export default function UserStarter({
 					</div>
 				)}
 				<div className="flex">
-					{!owner && (
+					{!owner && status === "authenticated" && (
 						<button className="hover:cursor-pointer py-1 px-2 font-doppio bg-slate-800 text-sky-400  rounded-md mr-auto flex items-center gap-2 hover:bg-slate-700 active:bg-slate-800">
 							<BsArrowReturnRight className="inline text-sky-400 text-lg" />
 							Respond to Starter
 						</button>
 					)}
-					<span className="flex items-center gap-1 ml-auto">
-						<button>
-							<FaRegHeart className="inline text-red-500 mx-1 text-xl hover:text-red-400 hover:cursor-pointer" />
-						</button>
-						<span className="text-sm text-slate-500 font-doppio">
-							{starter.num_likes} Likes
+					{status === "authenticated" && (
+						<span className="flex items-center gap-1 ml-auto">
+							<button>
+								<FaRegHeart className="inline text-red-500 mx-1 text-xl hover:text-red-400 hover:cursor-pointer" />
+							</button>
+							<span className="text-sm text-slate-500 font-doppio">
+								{starter.num_likes} Likes
+							</span>
 						</span>
-					</span>
+					)}
 				</div>
 			</div>
 		</div>
