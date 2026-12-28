@@ -1,0 +1,1 @@
+ALTER TABLE "starters" ALTER COLUMN "character_id" DROP NOT NULL;
