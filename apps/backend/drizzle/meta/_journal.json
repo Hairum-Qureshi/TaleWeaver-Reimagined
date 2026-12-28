@@ -57,6 +57,13 @@
       "when": 1798399836466,
       "tag": "0007_zippy_wolfpack",
       "breakpoints": true
+    },
+    {
+      "idx": 8,
+      "version": "7",
+      "when": 1798415881162,
+      "tag": "0008_parched_wendell_vaughn",
+      "breakpoints": true
     }
   ]
 }
