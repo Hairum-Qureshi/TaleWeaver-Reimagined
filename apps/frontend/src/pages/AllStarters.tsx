@@ -3,7 +3,7 @@ import UserStarter from "../components/UserStarter";
 import { Link } from "react-router-dom";
 
 export default function AllStarters() {
-	const { data: starters } = useGetAllStarters();
+	const { data: starters, isLoading } = useGetAllStarters();
 
 	// TODO - need to handle showing any attached characters that are apart of each starter (if any)
 	// TODO - add pagination or infinite scrolling for starters list
@@ -19,7 +19,11 @@ export default function AllStarters() {
 					placeholder="Search starters..."
 					className="mb-4 p-2 border border-slate-600 rounded-md bg-slate-900 text-slate-300"
 				/>
-				{starters?.length ? (
+				{isLoading ? (
+					<p className="text-slate-500 text-center font-doppio my-10">
+						Loading starters...
+					</p>
+				) : starters?.length ? (
 					starters.map(starter => (
 						<UserStarter key={starter.id} starter={starter} />
 					))
