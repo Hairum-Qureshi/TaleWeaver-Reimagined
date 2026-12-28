@@ -3,6 +3,7 @@ import { FaHeart } from "react-icons/fa6";
 import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import type { StarterWithOwner } from "@repo/shared-types";
+import { formatDistanceToNowStrict } from "date-fns";
 
 export default function UserStarter({
 	starter
@@ -22,7 +23,11 @@ export default function UserStarter({
 					<span className="font-bold font-doppio">
 						@{starter.owner?.username}
 					</span>
-					<span className="text-sm text-slate-500 font-doppio">Posted Now</span>
+					<span className="text-sm text-slate-500 font-doppio">
+						Posted {formatDistanceToNowStrict(new Date(starter.created_at), {
+							addSuffix: true
+						})}
+					</span>
 				</div>
 				<div className="ml-auto flex items-center gap-2">
 					<FaEdit className="inline text-sky-500 mr-1 text-xl hover:text-sky-400 hover:cursor-pointer" />
