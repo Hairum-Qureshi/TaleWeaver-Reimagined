@@ -2,6 +2,7 @@ import { ApiProperty } from '@nestjs/swagger';
 import {
   ArrayMaxSize,
   IsArray,
+  IsNumber,
   IsOptional,
   IsString,
   MaxLength,
@@ -34,7 +35,7 @@ export class CreateStarterResponseDto {
   })
   @IsOptional()
   @IsString()
-  characterId!: string;
+  character_id!: string;
 
   @ApiProperty({
     description: 'Starter tags',
@@ -44,6 +45,13 @@ export class CreateStarterResponseDto {
   @ArrayMaxSize(5)
   @IsString({ each: true })
   tags!: string[];
+
+  @ApiProperty({
+    description: 'Number of likes for the starter',
+    example: 42,
+  })
+  @IsNumber()
+  num_likes!: number;
 
   @ApiProperty({
     description: 'Created at timestamp',
