@@ -4,12 +4,15 @@ import { FaEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import type { StarterWithOwner } from "@repo/shared-types";
 import { formatDistanceToNowStrict } from "date-fns";
+import StarterMarkdown from "./StarterMarkdown";
 
 export default function UserStarter({
 	starter
 }: {
 	starter: StarterWithOwner;
 }) {
+	// TODO - add a tag style
+
 	return (
 		<div className="w-full border-2 border-slate-600 p-4 rounded-md bg-slate-900/90">
 			<div className="flex items-center gap-4">
@@ -24,7 +27,8 @@ export default function UserStarter({
 						@{starter.owner?.username}
 					</span>
 					<span className="text-sm text-slate-500 font-doppio">
-						Posted {formatDistanceToNowStrict(new Date(starter.created_at), {
+						Posted{" "}
+						{formatDistanceToNowStrict(new Date(starter.created_at), {
 							addSuffix: true
 						})}
 					</span>
@@ -35,9 +39,9 @@ export default function UserStarter({
 				</div>
 			</div>
 			<div className="flex flex-col space-y-4">
-				<p className="text-slate-300 my-4 font-doppio wrap-anywhere">
-					{starter.content}
-				</p>
+				<div className="text-slate-300 font-doppio wrap-anywhere">
+					<StarterMarkdown content={starter.content} />
+				</div>
 				<div className="flex ml-auto">
 					<span className="flex items-center gap-1">
 						<FaRegHeart className="inline text-red-500 mx-1 text-xl hover:text-red-400 hover:cursor-pointer" />
