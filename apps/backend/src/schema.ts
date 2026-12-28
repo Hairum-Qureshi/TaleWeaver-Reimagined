@@ -81,6 +81,22 @@ export const templatesTable = pgTable('templates', {
     .notNull(),
 });
 
+// TODO - CREATE CHARACTER RELATIONSHIPS AND ADDITIONAL FIELDS IF NEEDED
+export const charactersTable = pgTable('characters', {
+  id: text('id').primaryKey(),
+  name: text('name').notNull().unique(),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
+
 export const startersTable = pgTable('starters', {
   id: text('id').primaryKey(),
   content: text('content').notNull(),
@@ -88,6 +104,7 @@ export const startersTable = pgTable('starters', {
   owner_id: text('owner_id')
     .notNull()
     .references(() => usersTable.id),
+  character_id: text('character_id').references(() => charactersTable.id),
   created_at: timestamp('created_at', {
     withTimezone: true,
   })
