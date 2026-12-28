@@ -21,28 +21,6 @@ import crypto from 'crypto';
 import type { Cache } from 'cache-manager';
 import { firstValueFrom } from 'rxjs';
 
-type DiscordUser = {
-  id: string;
-  username: string;
-  avatar: string | null;
-  discriminator: string;
-  email: string;
-  global_name: string;
-};
-
-function discordAvatarUrl(user: DiscordUser): string {
-  if (user.avatar) {
-    const extension = user.avatar.startsWith('a_') ? 'gif' : 'png';
-    return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${extension}`;
-  }
-
-  const index =
-    user.discriminator === '0'
-      ? Number((BigInt(user.id) >> 22n) % 6n)
-      : Number(user.discriminator) % 5;
-  return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
-}
-
 @Injectable()
 export class AuthService {
   constructor(
@@ -69,6 +47,23 @@ export class AuthService {
     await this.tokensService.setRefreshToken(userId, sid, refreshToken);
 
     this.cookieService.setAuthCookies(res, refreshToken, accessToken, sid);
+  }
+
+  private parseDiscordAvatar(user: {
+    id: string;
+    avatar: string | null;
+    discriminator: string;
+  }) {
+    if (user.avatar) {
+      const extension = user.avatar.startsWith('a_') ? 'gif' : 'png';
+      return `https://cdn.discordapp.com/avatars/${user.id}/${user.avatar}.${extension}`;
+    }
+
+    const index =
+      user.discriminator === '0'
+        ? Number((BigInt(user.id) >> 22n) % 6n)
+        : Number(user.discriminator) % 5;
+    return `https://cdn.discordapp.com/embed/avatars/${index}.png`;
   }
 
   private async createUser(
@@ -198,25 +193,22 @@ export class AuthService {
       }),
     );
 
-    const discordUser = userInfo.data as DiscordUser;
+    const discordUser = userInfo.data;
     const { username, email, global_name, id: providerId } = discordUser;
-    const avatarUrl = discordAvatarUrl(discordUser);
+    let avatarUrl = this.parseDiscordAvatar(discordUser);
 
     const user = await this.userRepository.findUserByEmail(email);
 
     if (user) {
-      if (
-        user.provider === 'discord' &&
-        user.provider_id === providerId &&
-        (user.profile_picture === null ||
-          /^(a_)?[a-f0-9]{32}$/i.test(user.profile_picture))
-      ) {
-        await this.userRepository.updateDiscordProfilePicture(
-          user.id,
-          providerId,
-          user.profile_picture,
-          avatarUrl,
-        );
+      if (discordUser.avatar) {
+        const extension = discordUser.avatar.startsWith('a_') ? 'gif' : 'png';
+        avatarUrl = `https://cdn.discordapp.com/avatars/${discordUser.id}/${discordUser.avatar}.${extension}`;
+      } else {
+        const index =
+          discordUser.discriminator === '0'
+            ? Number((BigInt(user.id) >> 22n) % 6n)
+            : Number(discordUser.discriminator) % 5;
+        avatarUrl = `https://cdn.discordapp.com/embed/avatars/${index}.png`;
       }
       await this.configureTokenCookies(res, user.id, user.email);
       return {
