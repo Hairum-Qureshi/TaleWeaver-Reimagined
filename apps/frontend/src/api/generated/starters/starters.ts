@@ -72,25 +72,6 @@ const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKe
   return result;
 };
 
-export type createStarterResponse200 = {
-  data: CreateStarterResponseDto
-  status: 200
-}
-
-export type createStarterResponse404 = {
-  data: void
-  status: 404
-}
-
-export type createStarterResponseSuccess = (createStarterResponse200) & {
-  headers: Headers;
-};
-export type createStarterResponseError = (createStarterResponse404) & {
-  headers: Headers;
-};
-
-export type createStarterResponse = (createStarterResponseSuccess | createStarterResponseError)
-
 export const getCreateStarterUrl = () => {
 
 
@@ -99,9 +80,9 @@ export const getCreateStarterUrl = () => {
   return `/api/starters/new`
 }
 
-export const createStarter = async (createStarterDto: CreateStarterDto, options?: Parameters<typeof customInstance>[1]): Promise<createStarterResponse> => {
+export const createStarter = async (createStarterDto: CreateStarterDto, options?: Parameters<typeof customInstance>[1]): Promise<CreateStarterResponseDto> => {
 
-  return customInstance<createStarterResponse>(getCreateStarterUrl(),
+  return customInstance<CreateStarterResponseDto>(getCreateStarterUrl(),
   {
     ...options,
     method: 'POST',
@@ -158,19 +139,7 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getCreateStarterMutationOptions(options), queryClient);
     }
-    export type getAllStartersResponse200 = {
-  data: StarterWithOwnerResponseDto[]
-  status: 200
-}
-
-export type getAllStartersResponseSuccess = (getAllStartersResponse200) & {
-  headers: Headers;
-};
-;
-
-export type getAllStartersResponse = (getAllStartersResponseSuccess)
-
-export const getGetAllStartersUrl = () => {
+    export const getGetAllStartersUrl = () => {
 
 
 
@@ -178,9 +147,9 @@ export const getGetAllStartersUrl = () => {
   return `/api/starters/all`
 }
 
-export const getAllStarters = async ( options?: Parameters<typeof customInstance>[1]): Promise<getAllStartersResponse> => {
+export const getAllStarters = async ( options?: Parameters<typeof customInstance>[1]): Promise<StarterWithOwnerResponseDto[]> => {
 
-  return customInstance<getAllStartersResponse>(getGetAllStartersUrl(),
+  return customInstance<StarterWithOwnerResponseDto[]>(getGetAllStartersUrl(),
   {
     ...options,
     method: 'GET'
