@@ -1,9 +1,10 @@
 import { Inject, Injectable } from '@nestjs/common';
 import * as postgresDb from '../providers/postgres-db';
-import { startersTable } from '../schema';
-import { StarterPayload } from '@repo/shared-types';
+import { startersTable, charactersTable } from '../schema';
+import { Starter } from '@repo/shared-types';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
+import { eq } from 'drizzle-orm';
 
 @Injectable()
 export class StarterRepository {
@@ -28,11 +29,17 @@ export class StarterRepository {
   //     });
   //   }
 
-  //   async getStarterById(id: string): Promise<StarterPayload | undefined> {
-  //     return await this.db.query.startersTable.findFirst({
-  //       where: eq(startersTable.id, id),
-  //     });
-  //   }
+  async getStarterById(id: string) {
+    return await this.db.query.startersTable.findFirst({
+      where: eq(startersTable.id, id),
+    });
+  }
+
+  async findCharacterById(id: string) {
+    return await this.db.query.charactersTable.findFirst({
+      where: eq(charactersTable.id, id),
+    });
+  }
 
   async createStarter(user: {
     id: string;
@@ -40,7 +47,7 @@ export class StarterRepository {
     characterId: string;
     tags: string[];
     userId: string;
-  }): Promise<StarterPayload> {
+  }): Promise<Starter> {
     const [result] = await this.db
       .insert(startersTable)
       .values({
