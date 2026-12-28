@@ -20,7 +20,7 @@ export default function useGoogleAuth(): UseGoogleAuthHook {
 		},
 		onSuccess: () => {
 			useAuthStore.getState().setStatus("authenticated");
-			navigate("/profile");
+			navigate("/all-starters");
 		}
 	});
 
