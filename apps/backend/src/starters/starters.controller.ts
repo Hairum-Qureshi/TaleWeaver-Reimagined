@@ -1,6 +1,7 @@
 import {
   Controller,
   Post,
+  Get,
   UseGuards,
   HttpCode,
   HttpStatus,
@@ -33,5 +34,17 @@ export class StartersController {
     @CurrentUser('sub') userId: string,
   ) {
     return this.startersService.createStarter(createStarterDto, userId);
+  }
+
+  @Get('all')
+  // @UseGuards(AuthGuard('jwt'))
+  @HttpCode(HttpStatus.OK)
+  @ApiResponse({
+    status: 200,
+    description: 'Successfully retrieved all starters',
+    type: [CreateStarterResponseDto],
+  })
+  getAllStarters() {
+    return this.startersService.getAllStarters();
   }
 }

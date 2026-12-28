@@ -31,4 +31,8 @@ export class StartersService {
       userId,
     });
   }
+
+  async getAllStarters() {
+    return await this.starterRepository.getAllStarters();
+  }
 }
