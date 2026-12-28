@@ -5,18 +5,28 @@
  * OpenAPI spec version: 1.0
  */
 import {
-  useMutation
+  useMutation,
+  useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
   QueryClient,
+  QueryFunction,
+  QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
-  UseMutationResult
+  UseMutationResult,
+  UseQueryOptions,
+  UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
   CreateStarterDto,
-  CreateStarterResponseDto
+  CreateStarterResponseDto,
+  StarterWithOwnerResponseDto
 } from '../models';
 
 import { customInstance } from '../../../lib/mutator';
@@ -47,17 +57,39 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
 };
 
 
+const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
+  const result = { queryKey } as T & { queryKey: K };
+  for (const key of Object.keys(query)) {
+    // The explicit queryKey always wins, matching the previous
+    // `{ ...query, queryKey }` spread where it was set last.
+    if (key === 'queryKey') continue;
+    Object.defineProperty(result, key, {
+      enumerable: true,
+      configurable: true,
+      get: () => (query as Record<string, unknown>)[key],
+    });
+  }
+  return result;
+};
+
 export type createStarterResponse200 = {
   data: CreateStarterResponseDto
   status: 200
 }
 
+export type createStarterResponse404 = {
+  data: void
+  status: 404
+}
+
 export type createStarterResponseSuccess = (createStarterResponse200) & {
   headers: Headers;
 };
-;
+export type createStarterResponseError = (createStarterResponse404) & {
+  headers: Headers;
+};
 
-export type createStarterResponse = (createStarterResponseSuccess)
+export type createStarterResponse = (createStarterResponseSuccess | createStarterResponseError)
 
 export const getCreateStarterUrl = () => {
 
@@ -84,7 +116,7 @@ export const createStarter = async (createStarterDto: CreateStarterDto, options?
 
 export const getCreateStarterMutationKey = () => ['createStarter'] as const;
 
-export const getCreateStarterMutationOptions = <TError = ErrorType<unknown>,
+export const getCreateStarterMutationOptions = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStarter>>, TError,CreateStarterMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
 ): UseMutationOptions<Awaited<ReturnType<typeof createStarter>>, TError,CreateStarterMutationVariables, TContext> => {
 
@@ -113,10 +145,10 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
 
     export type CreateStarterMutationResult = NonNullable<Awaited<ReturnType<typeof createStarter>>>
     export type CreateStarterMutationBody = BodyType<CreateStarterDto>
-    export type CreateStarterMutationError = ErrorType<unknown>
+    export type CreateStarterMutationError = ErrorType<void>
     export type CreateStarterMutationVariables = {data: BodyType<CreateStarterDto>}
 
-    export const useCreateStarter = <TError = ErrorType<unknown>,
+    export const useCreateStarter = <TError = ErrorType<void>,
     TContext = unknown>(options?: { mutation?:UseMutationOptions<Awaited<ReturnType<typeof createStarter>>, TError,CreateStarterMutationVariables, TContext>, request?: SecondParameter<typeof customInstance>}
  , queryClient?: QueryClient): UseMutationResult<
         Awaited<ReturnType<typeof createStarter>>,
@@ -126,3 +158,109 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getCreateStarterMutationOptions(options), queryClient);
     }
+    export type getAllStartersResponse200 = {
+  data: StarterWithOwnerResponseDto[]
+  status: 200
+}
+
+export type getAllStartersResponseSuccess = (getAllStartersResponse200) & {
+  headers: Headers;
+};
+;
+
+export type getAllStartersResponse = (getAllStartersResponseSuccess)
+
+export const getGetAllStartersUrl = () => {
+
+
+
+
+  return `/api/starters/all`
+}
+
+export const getAllStarters = async ( options?: Parameters<typeof customInstance>[1]): Promise<getAllStartersResponse> => {
+
+  return customInstance<getAllStartersResponse>(getGetAllStartersUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAllStartersQueryKey = () => {
+    const queryKey = [
+    `/api/starters/all`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getAllStarters>>, ErrorType<unknown>>;
+    }
+
+
+export const getGetAllStartersQueryOptions = <TData = Awaited<ReturnType<typeof getAllStarters>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllStarters>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAllStartersQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAllStarters>>> = ({ signal }) => getAllStarters({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAllStarters>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllStarters>>, TError> }
+}
+
+export type GetAllStartersQueryResult = NonNullable<Awaited<ReturnType<typeof getAllStarters>>>
+export type GetAllStartersQueryError = ErrorType<unknown>
+
+
+export function useGetAllStarters<TData = Awaited<ReturnType<typeof getAllStarters>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllStarters>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAllStarters>>,
+          TError,
+          Awaited<ReturnType<typeof getAllStarters>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllStarters>>, TError> }
+export function useGetAllStarters<TData = Awaited<ReturnType<typeof getAllStarters>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllStarters>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAllStarters>>,
+          TError,
+          Awaited<ReturnType<typeof getAllStarters>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllStarters>>, TError> }
+export function useGetAllStarters<TData = Awaited<ReturnType<typeof getAllStarters>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllStarters>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllStarters>>, TError> }
+export function useGetAllStarters<TData = Awaited<ReturnType<typeof getAllStarters>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllStarters>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllStarters>>, TError> } {
+
+  const queryOptions = getGetAllStartersQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllStarters>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
