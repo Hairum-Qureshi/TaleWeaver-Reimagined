@@ -1,5 +1,7 @@
 import { create } from "zustand";
 import { io, Socket } from "socket.io-client";
+import { getGetAllStartersQueryKey } from "../api/generated";
+import { queryClient } from "../lib/queryClient";
 
 interface SocketStore {
 	socket: Socket | null;
@@ -17,6 +19,12 @@ const useSocketStore = create<SocketStore>((set, get) => ({
 
 		socket.on("connect", () => {
 			console.log("Connected:", socket.id);
+
+			socket.on("starter:created", async () => {
+				await queryClient.invalidateQueries({
+					queryKey: getGetAllStartersQueryKey()
+				});
+			});
 		});
 
 		socket.on("connect_error", err => {
