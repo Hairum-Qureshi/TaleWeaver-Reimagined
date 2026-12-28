@@ -1,5 +1,6 @@
 import { useGetAllStarters } from "../api/generated";
 import UserStarter from "../components/UserStarter";
+import { Link } from "react-router-dom";
 
 export default function AllStarters() {
 	const { data: starters } = useGetAllStarters();
@@ -18,9 +19,18 @@ export default function AllStarters() {
 					placeholder="Search starters..."
 					className="mb-4 p-2 border border-slate-600 rounded-md bg-slate-900 text-slate-300"
 				/>
-				{starters?.map(starter => (
-					<UserStarter key={starter.id} starter={starter} />
-				))}
+				{starters?.length ? (
+					starters.map(starter => (
+						<UserStarter key={starter.id} starter={starter} />
+					))
+				) : (
+					<p className="text-slate-500 text-center font-doppio my-10">
+						No starters found. <br />{" "}
+						<Link to="/starter/new" className="text-sky-400">
+							Click here to create one!
+						</Link>
+					</p>
+				)}
 			</div>
 
 			<aside className="flex flex-col">
