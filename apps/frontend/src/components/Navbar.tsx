@@ -1,22 +1,25 @@
-import { Link, Outlet, useNavigate } from "react-router-dom";
+import { Link, Outlet, useNavigate, useLocation } from "react-router-dom";
 import { useAuthStore } from "../stores/auth.store";
 import { useCurrentUser } from "../hooks/useCurrentUser";
 import {
+	FaScroll,
 	FaBell,
-	FaBookOpen,
-	FaHeart,
-	FaInbox,
-	FaPenNib,
 	FaUserFriends,
-	FaUserEdit,
-	FaQuestionCircle
+	FaHeart,
+	FaIdCard,
+	FaPenNib,
+	FaQuestionCircle,
+	FaBookOpen,
+	FaCopy,
+	FaInbox
 } from "react-icons/fa";
+import { FaPlus } from "react-icons/fa";
 
 const navLinks = [
 	{
 		to: "/all-starters",
 		label: "Role-Play Ads",
-		icon: FaBookOpen
+		icon: FaScroll
 	},
 	{
 		to: "/notifications",
@@ -28,11 +31,16 @@ const navLinks = [
 		label: "View Role-Players",
 		icon: FaUserFriends
 	},
-	{ to: "/liked-ads", label: "Liked Ads", icon: FaHeart, needsAuth: true },
+	{
+		to: "/liked-ads",
+		label: "Liked Ads",
+		icon: FaHeart,
+		needsAuth: true
+	},
 	{
 		to: "/character-bios",
 		label: "Character Bios",
-		icon: FaUserEdit
+		icon: FaIdCard
 	},
 	{
 		to: "/writing-samples",
@@ -52,9 +60,14 @@ const navLinks = [
 	{
 		to: "/created-templates",
 		label: "Templates",
-		icon: FaBookOpen
+		icon: FaCopy
 	},
-	{ to: "/inbox", label: "Inbox", icon: FaInbox, needsAuth: true }
+	{
+		to: "/inbox",
+		label: "Inbox",
+		icon: FaInbox,
+		needsAuth: true
+	}
 ];
 
 export default function Navbar() {
@@ -62,6 +75,8 @@ export default function Navbar() {
 	const isAuthenticated = status === "authenticated";
 	const { data: user } = useCurrentUser(isAuthenticated);
 	const navigate = useNavigate();
+	const location = useLocation();
+	const collapsed = location.pathname === "/inbox";
 
 	return (
 		<div
@@ -82,6 +97,53 @@ export default function Navbar() {
 							GitHub Login
 						</button>
 					</div>
+				</nav>
+			) : collapsed ? (
+				<nav className="bg-slate-950/95 border-r-2 border-r-slate-800 p-4 w-[5%] min-h-screen flex flex-col">
+					<div>
+						<Link to="/">
+							<h1 className="font-semibold uppercase text-2xl font-playfair text-center text-white">
+								TW
+							</h1>
+						</Link>
+					</div>
+					<div className="flex flex-col flex-1 items-center justify-center">
+						<ul className="flex flex-col  gap-2 uppercase text-base font-semibold w-full">
+							<button
+								onClick={() => navigate("/starter/new")}
+								className="size-10 flex w-full items-center my-2 justify-center text-lg font-lligat text-white rounded-md bg-sky-500/90 hover:bg-sky-600 hover:cursor-pointer"
+							>
+								<FaPlus />
+							</button>
+							{navLinks.map(link => {
+								const Icon = link.icon;
+								return (
+									<li key={link.to}>
+										<Link
+											to={link.to}
+											className="flex items-center gap-3 px-4 font-lligat py-2 text-slate-300 hover:text-white hover:bg-[#0A1A3D] rounded-md justify-center"
+											title={link.label}
+										>
+											<Icon className="shrink-0 text-xl" aria-hidden="true" />
+										</Link>
+									</li>
+								);
+							})}
+						</ul>
+					</div>
+					{isAuthenticated && user && (
+						<div
+							className="flex justify-center hover:bg-[#0A1A3D] rounded-md hover:cursor-pointer"
+							onClick={() => navigate(`/profile/${user.username}`)}
+						>
+							<img
+								src={user.profile_picture as string}
+								alt="User Avatar"
+								referrerPolicy="no-referrer"
+								className="w-10 h-10 object-cover rounded-full"
+							/>
+						</div>
+					)}
 				</nav>
 			) : (
 				<nav className="bg-slate-950/95 border-r-2 border-r-slate-800 p-4 w-1/6 min-h-screen flex flex-col">
