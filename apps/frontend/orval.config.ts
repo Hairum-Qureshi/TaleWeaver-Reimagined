@@ -18,6 +18,9 @@ export default defineConfig({
 				mutator: {
 					path: "./src/lib/mutator.ts",
 					name: "customInstance"
+				},
+				fetch: {
+					includeHttpResponseReturnType: false
 				}
 			}
 		}
