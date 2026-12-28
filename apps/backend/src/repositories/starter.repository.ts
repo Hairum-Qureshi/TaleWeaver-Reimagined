@@ -1,10 +1,22 @@
 import { Inject, Injectable } from '@nestjs/common';
 import * as postgresDb from '../providers/postgres-db';
 import { startersTable, charactersTable } from '../schema';
-import { Starter } from '@repo/shared-types';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
 import type { Cache } from 'cache-manager';
 import { eq } from 'drizzle-orm';
+
+function serializeStarter<T extends typeof startersTable.$inferSelect>(
+  starter: T,
+): Omit<T, 'created_at' | 'updated_at'> & {
+  created_at: string;
+  updated_at: string;
+} {
+  return {
+    ...starter,
+    created_at: starter.created_at.toISOString(),
+    updated_at: starter.updated_at.toISOString(),
+  };
+}
 
 @Injectable()
 export class StarterRepository {
@@ -14,7 +26,7 @@ export class StarterRepository {
   ) {}
 
   async getAllStarters() {
-    return await this.db.query.startersTable.findMany({
+    const starters = await this.db.query.startersTable.findMany({
       orderBy: (starters, { desc }) => [desc(starters.created_at)],
       with: {
         owner: {
@@ -26,12 +38,23 @@ export class StarterRepository {
         },
       },
     });
+    return starters.map(serializeStarter);
   }
 
   async getStarterById(id: string) {
-    return await this.db.query.startersTable.findFirst({
+    const starter = await this.db.query.startersTable.findFirst({
       where: eq(startersTable.id, id),
+      with: {
+        owner: {
+          columns: {
+            id: true,
+            username: true,
+            profile_picture: true,
+          },
+        },
+      },
     });
+    return starter ? serializeStarter(starter) : undefined;
   }
 
   async findCharacterById(id: string) {
@@ -46,7 +69,7 @@ export class StarterRepository {
     characterId: string;
     tags: string[];
     userId: string;
-  }): Promise<Starter> {
+  }) {
     const [result] = await this.db
       .insert(startersTable)
       .values({
@@ -58,7 +81,9 @@ export class StarterRepository {
       })
       .returning();
 
-    return result;
+    const starterWithOwner = await this.getStarterById(result.id);
+
+    return starterWithOwner;
   }
 
   //   async updateStarter(id: string, updateData: Partial<Starter>): Promise<SafeStarter> {
