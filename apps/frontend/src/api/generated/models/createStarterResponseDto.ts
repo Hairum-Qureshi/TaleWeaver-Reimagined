@@ -11,9 +11,13 @@ export interface CreateStarterResponseDto {
   /** Starter content */
   content: string;
   /** Character ID associated with the starter (can be null if no character is associated) */
-  characterId: string;
+  character_id: string;
+  /** Owner ID of the starter */
+  owner_id: string;
   /** Starter tags */
   tags: string[];
+  /** Number of likes for the starter */
+  num_likes: number;
   /** Created at timestamp */
   created_at: string;
   /** Updated at timestamp */

@@ -7,3 +7,5 @@
 
 export * from './createStarterDto';
 export * from './createStarterResponseDto';
+export * from './starterOwnerDto';
+export * from './starterWithOwnerResponseDto';
