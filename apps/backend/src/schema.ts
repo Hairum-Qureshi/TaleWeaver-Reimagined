@@ -138,6 +138,99 @@ export const startersTable = pgTable('starters', {
     .notNull(),
 });
 
+export const chatsTable = pgTable('chats', {
+  id: text('id').primaryKey(),
+  latest_message: text('latest_message'),
+  starter_id: text('starter_id').references(() => startersTable.id),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  ended_at: timestamp('ended_at', {
+    withTimezone: true,
+  }),
+});
+
+export const messagesTable = pgTable('messages', {
+  id: text('id').primaryKey(),
+  chat_id: text('chat_id')
+    .notNull()
+    .references(() => chatsTable.id),
+  sender_id: text('sender_id')
+    .notNull()
+    .references(() => usersTable.id),
+  content: text('content').notNull(),
+  is_pinned: boolean('is_pinned').default(false).notNull(),
+  reply_to_msg_id: text('reply_to_msg_id').references(() => messagesTable.id),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
+
+export const reactionsTable = pgTable(
+  'reactions',
+  {
+    id: text('id').primaryKey(),
+    message_id: text('message_id')
+      .notNull()
+      .references(() => messagesTable.id),
+    user_id: text('user_id')
+      .notNull()
+      .references(() => usersTable.id),
+    created_at: timestamp('created_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+    updated_at: timestamp('updated_at', {
+      withTimezone: true,
+    })
+      .defaultNow()
+      .notNull(),
+  },
+  (table) => [
+    unique('unique_message_reaction').on(table.message_id, table.user_id),
+  ],
+);
+
+export const participantsTable = pgTable('participants', {
+  id: text('id').primaryKey(),
+  chat_id: text('chat_id')
+    .notNull()
+    .references(() => chatsTable.id),
+  user_id: text('user_id')
+    .notNull()
+    .references(() => usersTable.id),
+  chat_is_muted: boolean('is_muted').default(false).notNull(),
+  chat_is_pinned: boolean('chat_is_pinned').default(false).notNull(),
+  latest_message_read_id: text('latest_message_read_id').references(
+    () => messagesTable.id,
+  ),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
+
 export const startersRelations = relations(startersTable, ({ one }) => ({
   owner: one(usersTable, {
     fields: [startersTable.owner_id],
