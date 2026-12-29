@@ -22,4 +22,11 @@ export class StarterOwnerDto {
   })
   @IsString()
   profile_picture!: string;
+
+  @ApiProperty({
+    description: 'User status',
+    example: 'active',
+  })
+  @IsString()
+  user_status!: string;
 }
