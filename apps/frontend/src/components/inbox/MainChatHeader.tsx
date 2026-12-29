@@ -4,42 +4,56 @@ import MenuDropdown from "./MenuDropdown";
 
 export default function MainChatHeader({
 	setShowMenu,
-	showMenu
+	showMenu,
+	profilePicture,
+	username,
+	customStatus,
+	hideMenu
 }: {
 	setShowMenu: (show: boolean) => void;
 	showMenu: boolean;
+	profilePicture: string;
+	username: string;
+	customStatus: string | null;
+	hideMenu: boolean;
 }) {
 	return (
 		<div className="w-full h-14 shrink-0 px-3 border-b border-t border-slate-700 bg-slate-900 flex items-center gap-2">
 			<img
-				src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuMkCDwhnXqeBWSpz1wff8IpFq3qyNv3cFODGE-G-OSg&s=10"
+				src={profilePicture}
 				draggable={false}
 				className="w-9 h-9 object-cover rounded-full"
 			/>
 			<div className="flex flex-col">
-				<h1 className="text-base font-bold font-doppio">@username</h1>
-				<p className="text-sm text-slate-400 font-doppio">User custom status</p>
+				<h1 className="text-base font-bold font-doppio">@{username}</h1>
+				<p className="text-sm text-slate-400 font-doppio">
+					{customStatus ?? "No status"}
+				</p>
 			</div>
-			<div className="ml-auto flex flex-row items-center space-x-3 font-doppio">
-				{/* Bell for notifying user if they've been quiet for X days */}
-				<button className="hover:cursor-pointer rounded-lg p-2 text-slate-300 border-2 border-slate-700 hover:bg-slate-800">
-					<FaBell size={18} />
-				</button>
-				<button
-					className="hover:cursor-pointer rounded-lg p-2 text-slate-300 border-2 border-slate-700 hover:bg-slate-800"
-					onClick={e => {
-						e.stopPropagation();
-						setShowMenu(!showMenu);
-					}}
-				>
-					<GoKebabHorizontal size={18} />
-				</button>
-				{/* <p className="text-xs text-slate-400">
+			{!hideMenu && (
+				<>
+					<div className="ml-auto flex flex-row items-center space-x-3 font-doppio">
+						{/* Bell for notifying user if they've been quiet for X days */}
+						<button className="hover:cursor-pointer rounded-lg p-2 text-slate-300 border-2 border-slate-700 hover:bg-slate-800">
+							<FaBell size={18} />
+						</button>
+						<button
+							className="hover:cursor-pointer rounded-lg p-2 text-slate-300 border-2 border-slate-700 hover:bg-slate-800"
+							onClick={e => {
+								e.stopPropagation();
+								setShowMenu(!showMenu);
+							}}
+						>
+							<GoKebabHorizontal size={18} />
+						</button>
+						{/* <p className="text-xs text-slate-400">
 						@username is 2 hours ahead of you
 					</p>
 					<p className="text-xs text-slate-400">Their timezone is GMT+2</p> */}
-			</div>
-			{showMenu && <MenuDropdown />}
+					</div>
+					{showMenu && <MenuDropdown />}
+				</>
+			)}
 		</div>
 	);
 }
