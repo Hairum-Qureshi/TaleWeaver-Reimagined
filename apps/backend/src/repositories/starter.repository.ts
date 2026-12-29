@@ -1,8 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import * as postgresDb from '../providers/postgres-db';
 import { startersTable, charactersTable } from '../schema';
-import { CACHE_MANAGER } from '@nestjs/cache-manager';
-import type { Cache } from 'cache-manager';
 import { eq } from 'drizzle-orm';
 
 function serializeStarter<T extends typeof startersTable.$inferSelect>(
@@ -22,7 +20,6 @@ function serializeStarter<T extends typeof startersTable.$inferSelect>(
 export class StarterRepository {
   constructor(
     @Inject('NeonDBProvider') private readonly db: postgresDb.Database,
-    @Inject(CACHE_MANAGER) private readonly cacheManager: Cache,
   ) {}
 
   async getAllStarters() {
@@ -34,6 +31,7 @@ export class StarterRepository {
             id: true,
             username: true,
             profile_picture: true,
+            user_status: true,
           },
         },
       },
@@ -50,6 +48,7 @@ export class StarterRepository {
             id: true,
             username: true,
             profile_picture: true,
+            user_status: true,
           },
         },
       },
