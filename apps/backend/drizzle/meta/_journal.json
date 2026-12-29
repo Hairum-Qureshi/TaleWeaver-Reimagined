@@ -85,6 +85,27 @@
       "when": 1798420947317,
       "tag": "0011_colorful_captain_america",
       "breakpoints": true
+    },
+    {
+      "idx": 12,
+      "version": "7",
+      "when": 1798527439855,
+      "tag": "0012_zippy_marten_broadcloak",
+      "breakpoints": true
+    },
+    {
+      "idx": 13,
+      "version": "7",
+      "when": 1798527581072,
+      "tag": "0013_mushy_mentor",
+      "breakpoints": true
+    },
+    {
+      "idx": 14,
+      "version": "7",
+      "when": 1798527845902,
+      "tag": "0014_yellow_snowbird",
+      "breakpoints": true
     }
   ]
 }

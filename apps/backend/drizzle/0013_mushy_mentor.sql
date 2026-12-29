@@ -1,0 +1,1 @@
+ALTER TABLE "reactions" ADD CONSTRAINT "unique_message_reaction" UNIQUE("message_id","user_id");
