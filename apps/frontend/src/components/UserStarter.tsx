@@ -7,6 +7,8 @@ import { formatDistanceToNowStrict } from "date-fns";
 import StarterMarkdown from "./StarterMarkdown";
 import { BsArrowReturnRight } from "react-icons/bs";
 import { useAuthStore } from "../stores/auth.store";
+import { useNavigate } from "react-router-dom";
+import { useInboxStore } from "../stores/inbox.store";
 
 export default function UserStarter({
 	starter,
@@ -16,6 +18,9 @@ export default function UserStarter({
 	owner: boolean;
 }) {
 	const status = useAuthStore(state => state.status);
+	const navigate = useNavigate();
+	const setStarterDetails = useInboxStore(state => state.setStarterDetails);
+	const setIsComposing = useInboxStore(state => state.setIsComposing);
 
 	return (
 		<div className="w-full border-2 border-slate-600 p-4 rounded-md bg-slate-900/90">
@@ -62,7 +67,19 @@ export default function UserStarter({
 				)}
 				<div className="flex">
 					{!owner && status === "authenticated" && (
-						<button className="hover:cursor-pointer py-1 px-2 font-doppio bg-slate-800 text-sky-400  rounded-md mr-auto flex items-center gap-2 hover:bg-slate-700 active:bg-slate-800">
+						<button
+							className="hover:cursor-pointer py-1 px-2 font-doppio bg-slate-800 text-sky-400  rounded-md mr-auto flex items-center gap-2 hover:bg-slate-700 active:bg-slate-800"
+							onClick={() => {
+								setStarterDetails({
+									id: starter.owner?.id as string,
+									username: starter.owner?.username as string,
+									profilePicture: starter.owner?.profile_picture as string,
+									userStatus: starter.owner?.user_status
+								});
+								setIsComposing(true);
+								navigate("/inbox");
+							}}
+						>
 							<BsArrowReturnRight className="inline text-sky-400 text-lg" />
 							Respond to Starter
 						</button>
