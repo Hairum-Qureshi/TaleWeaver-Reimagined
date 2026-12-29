@@ -1,15 +1,36 @@
 import { FaPlus } from "react-icons/fa";
 import { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import Editor from "../components/Editor";
 import StarterRules from "../components/StarterRules";
 import { IoMdCloseCircleOutline } from "react-icons/io";
+import { useCreateStarter } from "../api/generated/starters/starters";
+import { ring2 } from "ldrs";
+
+ring2.register();
 
 export default function StarterForm() {
-	const [hashtags, setHashtags] = useState<string[]>([]);
+	const [tags, setTags] = useState<string[]>([]);
+	const [starterText, setStarterText] = useState("");
+	const {
+		mutate: createStarterMutate,
+		isPending: createStarterIsPending,
+		isSuccess: createStarterIsSuccess
+		// isError: createStarterIsError,
+		// error: createStarterError
+	} = useCreateStarter();
 
 	const hasTemplates = false; // ! REVISIT
 
-	const [hasText, setHasText] = useState(false);
+	const STARTER_MAX_LENGTH = 6_000;
+	const STARTER_MIN_LENGTH = 100;
+
+	const navigate = useNavigate();
+
+	// TODO - add functionality to select a character (if the user has any); by default, null is being passed in
+	// TODO - add functionality to save the starter as a template and have it display in the list of reusable templates
+	// TODO - on success, redirect the user to the all starters page after the ad has been made
+	// TODO - handle websockets so that all users on the all starters page see the ad appear without a page refresh
 
 	return (
 		<div className="flex flex-row items-start gap-5">
@@ -27,17 +48,24 @@ export default function StarterForm() {
 						<p className="text-sm font-medium text-slate-200 font-doppio">
 							Your starter
 						</p>
-						{hasText && (
+						{starterText.trim().length > 0 && (
 							<p className="ml-auto text-sm font-doppio text-green-500 hover:cursor-pointer">
 								Save as a template to reuse
 							</p>
 						)}
 					</div>
-					<Editor setHasText={setHasText} />
-					<p className="mt-2 text-sm text-slate-400 font-doppio">
-						This editor also supports Markdown syntax, but only limited to the
-						features provided by the toolbar above.
-					</p>
+					<Editor setStarterText={setStarterText} />
+					<div className="flex flex-row items-center gap-1">
+						<p className="mt-2 text-sm text-slate-400 font-doppio">
+							This editor also supports Markdown syntax, but only limited to the
+							features provided by the toolbar above.
+						</p>
+						<p
+							className={`text-sm ${starterText.length >= STARTER_MAX_LENGTH ? "text-red-500" : "text-slate-400"} font-doppio`}
+						>
+							{starterText.length}/{STARTER_MAX_LENGTH.toLocaleString()}
+						</p>
+					</div>
 				</div>
 				<div className="space-y-2">
 					<h1 className="text-2xl font-semibold tracking-tight font-doppio">
@@ -65,7 +93,7 @@ export default function StarterForm() {
 						and a minimum of 3 characters per hashtag is required.
 					</p>
 					<div className="flex flex-wrap gap-2">
-						{hashtags.map((hashtag, index) => (
+						{tags.map((hashtag, index) => (
 							<span
 								key={index}
 								className="px-2 py-1 bg-slate-800 rounded-md text-slate-200"
@@ -73,7 +101,7 @@ export default function StarterForm() {
 								{hashtag}
 								<button
 									onClick={() => {
-										setHashtags(hashtags.filter((_, i) => i !== index));
+										setTags(tags.filter((_, i) => i !== index));
 									}}
 									className="ml-2 text-red-500"
 								>
@@ -90,22 +118,22 @@ export default function StarterForm() {
 							if (e.key === "Enter") {
 								e.preventDefault();
 								const value = (e.target as HTMLInputElement).value.trim();
-								if (value && !hashtags.includes(value)) {
+								if (value && !tags.includes(value)) {
 									if (
-										!hashtags.includes(value.trim()) &&
-										hashtags.length < 5 &&
+										!tags.includes(value.trim()) &&
+										tags.length < 5 &&
 										value.length >= 3
 									)
-										setHashtags([
-											...hashtags,
-											value.replace("#", "").replace(/\s+/g, "-")
+										setTags([
+											...tags,
+											value.replace("#", "").replace(/\s+/g, "-").toLowerCase()
 										]);
 								}
 								(e.target as HTMLInputElement).value = "";
 							}
 						}}
 					/>
-					{hashtags.length >= 5 && (
+					{tags.length >= 5 && (
 						<p className="text-sm text-red-600 font-doppio">
 							You can only add up to 5 hashtags.
 						</p>
@@ -133,8 +161,65 @@ export default function StarterForm() {
 					</div>
 				</div>
 				<div className="flex justify-end">
-					<button className="text-white bg-sky-700 hover:cursor-pointer hover:bg-sky-600 rounded-md px-4 py-2">
-						Submit Starter
+					<button
+						className="text-white bg-sky-700 hover:cursor-pointer hover:bg-sky-600 rounded-md px-4 py-2"
+						disabled={createStarterIsPending}
+						onClick={() => {
+							(() => {
+								if (!starterText.trim().length) {
+									alert("Content cannot be empty");
+									return;
+								}
+
+								if (starterText.trim().length < STARTER_MIN_LENGTH) {
+									alert(
+										`Content must be at least ${STARTER_MIN_LENGTH} characters long`
+									);
+									return;
+								}
+
+								if (starterText.trim().length > STARTER_MAX_LENGTH) {
+									alert(
+										`Content cannot exceed ${STARTER_MAX_LENGTH} characters`
+									);
+									return;
+								}
+
+								createStarterMutate(
+									{
+										data: {
+											content: starterText,
+											characterId: null,
+											tags
+										}
+									},
+									{
+										onSuccess: () => {
+											navigate("/all-starters");
+										},
+										onError: error => {
+											console.error("Failed to create starter:", error);
+										}
+									}
+								);
+							})();
+						}}
+					>
+						{createStarterIsPending ? (
+							<span className="flex items-center justify-center gap-2">
+								<l-ring-2
+									size="20"
+									stroke="5"
+									stroke-length="0.25"
+									bg-opacity="0.1"
+									speed="0.8"
+									color="white"
+								></l-ring-2>
+								Creating Starter...
+							</span>
+						) : (
+							"Submit Starter"
+						)}
 					</button>
 				</div>
 			</div>
