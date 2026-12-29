@@ -76,7 +76,8 @@ export default function Navbar() {
 	const { data: user } = useCurrentUser(isAuthenticated);
 	const navigate = useNavigate();
 	const location = useLocation();
-	const collapsed = location.pathname === "/inbox";
+	const isInboxRoute = location.pathname === "/inbox";
+	const collapsed = isInboxRoute;
 
 	return (
 		<div
@@ -204,7 +205,9 @@ export default function Navbar() {
 				</nav>
 			)}
 			<div className="flex-1 bg-linear-to-bl from-gray-950 to-blue-950">
-				<main className="bg-black/30 overflow-y-scroll h-full text-white p-20">
+				<main
+					className={`bg-black/30 overflow-y-scroll h-full text-white ${isInboxRoute ? "p-0" : "p-20"}`}
+				>
 					<Outlet />
 				</main>
 			</div>
