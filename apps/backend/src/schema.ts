@@ -11,6 +11,8 @@ import {
 
 export const providerEnum = pgEnum('provider', ['google', 'discord']);
 
+export const messageForm = pgEnum('message_form', ['OOC', 'IC']);
+
 export const activityStatusEnum = pgEnum('activity_status', [
   'online',
   'offline',
@@ -174,6 +176,7 @@ export const messagesTable = pgTable('messages', {
   sender_id: text('sender_id')
     .notNull()
     .references(() => usersTable.id),
+  form: messageForm('form').notNull().default('OOC'),
   content: text('content').notNull(),
   is_pinned: boolean('is_pinned').default(false).notNull(),
   reply_to_msg_id: text('reply_to_msg_id').references(() => messagesTable.id),
