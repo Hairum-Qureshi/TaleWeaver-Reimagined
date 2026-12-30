@@ -30,6 +30,6 @@ import { RefreshTokenStrategy } from './strategies/refresh-token.strategy';
     UserRepository,
   ],
   controllers: [AuthController],
-  exports: [PassportModule, AuthService],
+  exports: [PassportModule, AuthService, TokensService],
 })
 export class AuthModule {}
