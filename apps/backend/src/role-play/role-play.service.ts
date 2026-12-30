@@ -51,17 +51,17 @@ export class RolePlayService {
 
     if (exists) throw new BadRequestException('Role play already exists');
 
-    const chatId = generateSnowflakeId();
+    const rpChatId = generateSnowflakeId();
 
     await this.rolePlayRepository.createChat({
-      id: chatId,
+      id: rpChatId,
       initiatorId: currUserId,
       starterId,
     });
 
     await this.messageRepository.createMessage({
       id: generateSnowflakeId(),
-      chatId: chatId,
+      chatId: rpChatId,
       senderId: currUserId,
       content: messageContent,
       form: messageForm,
@@ -72,7 +72,7 @@ export class RolePlayService {
     for (const uid of [currUserId, ownerId]) {
       await this.participantRepository.createParticipant({
         id: generateSnowflakeId(),
-        chatId,
+        chatId: rpChatId,
         userId: uid,
         chatIsMuted: false,
         chatIsPinned: false,
@@ -94,5 +94,7 @@ export class RolePlayService {
 
     // emit to the owner's client that a new notification has been created
     this.notificationsGateway.emitNewNotification(ownerId);
+
+    return `/inbox/${rpChatId}/rp`;
   }
 }
