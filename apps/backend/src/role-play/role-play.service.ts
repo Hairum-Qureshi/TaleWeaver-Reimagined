@@ -58,7 +58,7 @@ export class RolePlayService {
     await this.messageRepository.createMessage({
       id: snowflake.generate(),
       chatId: chatId,
-      senderId: starterId,
+      senderId: userId,
       content: messageContent,
       form: messageForm,
     });
