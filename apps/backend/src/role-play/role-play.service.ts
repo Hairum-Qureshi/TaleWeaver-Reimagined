@@ -1,8 +1,7 @@
 import {
   Injectable,
   NotFoundException,
-  HttpException,
-  HttpStatus,
+  BadRequestException,
 } from '@nestjs/common';
 import { CreateRolePlayDto } from '../DTOs/create-role-play.dto';
 import { StarterRepository } from 'src/repositories/starter.repository';
@@ -33,16 +32,17 @@ export class RolePlayService {
     if (!starter)
       throw new NotFoundException(`Starter with ID ${starterId} not found`);
 
+    if (starter.owner_id === userId)
+      throw new BadRequestException(
+        'Cannot create a role play with your own starter',
+      );
+
     const exists = await this.rolePlayRepository.checkIfRolePlayExists(
       userId,
       starterId,
     );
 
-    if (exists)
-      throw new HttpException(
-        'Role play already exists',
-        HttpStatus.BAD_REQUEST,
-      );
+    if (exists) throw new BadRequestException('Role play already exists');
 
     const snowflake = new SnowflakeId({
       mid: 42,
