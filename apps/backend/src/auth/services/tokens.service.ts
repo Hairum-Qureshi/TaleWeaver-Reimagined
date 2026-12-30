@@ -1,4 +1,4 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Inject, Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtService } from '@nestjs/jwt';
 import { ConfigService } from '@nestjs/config';
 import type { Cache } from 'cache-manager';
@@ -55,5 +55,22 @@ export class TokensService {
 
   hashRefreshToken(refreshToken: string) {
     return crypto.createHash('sha256').update(refreshToken).digest('hex');
+  }
+
+  async verifyWebSocketUser(accessToken: string) {
+    if (!accessToken)
+      throw new UnauthorizedException('Unauthorized: Missing access token');
+
+    try {
+      const payload = await this.jwtService.verifyAsync(accessToken, {
+        secret: this.configService.get<string>('JWT_ACCESS_SECRET'),
+      });
+
+      const userId = payload.sub as string;
+      return userId;
+    } catch (error) {
+      console.log(error);
+      throw new UnauthorizedException('Unauthorized: Invalid access token');
+    }
   }
 }
