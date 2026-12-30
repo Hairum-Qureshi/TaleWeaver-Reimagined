@@ -6,6 +6,7 @@ import { ConfigModule } from '@nestjs/config';
 import { CacheModule } from '@nestjs/cache-manager';
 import { CacheConfig } from './config/cache-config';
 import { StartersModule as GatewaysStartersModule } from './gateways/starters/starters.module';
+import { NotificationsModule as GatewaysNotificationsModule } from './gateways/notifications/notifications.module';
 import { ConnectionModule } from './gateways/connection.module';
 import { StartersModule } from './starters/starters.module';
 import { RolePlayModule } from './role-play/role-play.module';
@@ -25,6 +26,7 @@ import { PostgresDatabaseModule } from './providers/postgres-db';
     ConnectionModule,
     StartersModule,
     GatewaysStartersModule,
+    GatewaysNotificationsModule,
     RolePlayModule,
     ClsModule.forRoot({
       global: true,
