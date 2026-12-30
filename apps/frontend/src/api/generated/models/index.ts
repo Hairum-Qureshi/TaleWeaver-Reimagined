@@ -5,6 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 
+export * from './createRolePlayDto';
 export * from './createStarterDto';
 export * from './createStarterResponseDto';
 export * from './starterOwnerDto';
