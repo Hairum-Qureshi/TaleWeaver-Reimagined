@@ -24,7 +24,7 @@ export default function MainChat() {
 			className="flex-1 flex flex-col min-h-0"
 			onClick={() => setShowMenu(false)}
 		>
-			{chatSelected ? (
+			{chatSelected && starterDetails ? (
 				<>
 					<MainChatHeader
 						setShowMenu={setShowMenu}
