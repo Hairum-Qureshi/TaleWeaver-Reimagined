@@ -76,7 +76,8 @@ export default function Navbar() {
 	const { data: user } = useCurrentUser(isAuthenticated);
 	const navigate = useNavigate();
 	const location = useLocation();
-	const isInboxRoute = location.pathname === "/inbox";
+	const isInboxRoute =
+		location.pathname === "/inbox" || location.pathname.startsWith("/inbox/");
 	const collapsed = isInboxRoute;
 
 	return (
