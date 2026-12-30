@@ -2,13 +2,15 @@ import { create } from "zustand";
 
 type ChatState = {
 	starterDetails: {
-		id: string;
+		starterId: string;
+		userId: string;
 		username: string;
 		profilePicture: string;
 		userStatus: string | null;
 	};
 	setStarterDetails: (details: {
-		id: string;
+		starterId: string;
+		userId: string;
 		username: string;
 		profilePicture: string;
 		userStatus: string | null;
@@ -19,10 +21,11 @@ type ChatState = {
 
 export const useInboxStore = create<ChatState>(set => ({
 	starterDetails: {
-		id: "",
+		starterId: "",
+		userId: "",
 		username: "",
 		profilePicture: "",
-		userStatus: ""
+		userStatus: null
 	},
 	setStarterDetails: details => set({ starterDetails: details }),
 	isComposing: false,
