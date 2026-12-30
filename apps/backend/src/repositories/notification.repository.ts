@@ -23,15 +23,12 @@ export class NotificationRepository {
     content: string;
     read: boolean;
   }) {
-    await this.db
-      .insert(notificationsTable)
-      .values({
-        id,
-        user_id: userId,
-        type,
-        content,
-        read,
-      })
-      .returning();
+    await this.db.insert(notificationsTable).values({
+      id,
+      user_id: userId,
+      type,
+      content,
+      read,
+    });
   }
 }
