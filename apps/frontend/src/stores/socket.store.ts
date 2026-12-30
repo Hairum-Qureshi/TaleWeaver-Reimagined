@@ -5,16 +5,16 @@ import { queryClient } from "../lib/queryClient";
 
 interface SocketStore {
 	socket: Socket | null;
-	connectSocket: (userId: string) => void;
+	connectSocket: () => void;
 	disconnectSocket: () => void;
 }
 
 const useSocketStore = create<SocketStore>((set, get) => ({
 	socket: null,
 
-	connectSocket: (userId: string) => {
+	connectSocket: () => {
 		const socket = io(import.meta.env.VITE_BACKEND_URL, {
-			auth: { userId } // NOTE: MUST ADD THIS!
+			withCredentials: true
 		});
 
 		socket.on("connect", () => {

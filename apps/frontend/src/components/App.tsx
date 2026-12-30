@@ -37,7 +37,7 @@ export default function App() {
 	useEffect(() => {
 		if (!user) return;
 
-		connectSocket(user.id);
+		connectSocket();
 
 		return () => {
 			disconnectSocket();
