@@ -11,7 +11,7 @@ import { HttpService } from '@nestjs/axios';
 import type { Response } from 'express';
 import { UserRepository } from 'src/repositories/user.repository';
 import { OAuth2Client } from 'google-auth-library';
-import SnowflakeId from 'snowflake-id';
+import { generateSnowflakeId } from 'src/utils/snowflake.util';
 import type { Database } from 'src/providers/postgres-db';
 import type { UserPayload } from '@repo/shared-types';
 import { TokensService } from './tokens.service';
@@ -76,13 +76,8 @@ export class AuthService {
     provider: 'google' | 'discord',
     provider_id: string,
   ) {
-    const snowflake = new SnowflakeId({
-      mid: 42,
-      offset: (2026 - 1970) * 31536000 * 1000,
-    });
-
     const createdUser = await this.userRepository.createUser({
-      id: snowflake.generate(),
+      id: generateSnowflakeId(),
       username: username,
       first_name: global_name,
       last_name: last_name,
