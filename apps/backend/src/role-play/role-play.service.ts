@@ -9,6 +9,7 @@ import { StarterRepository } from 'src/repositories/starter.repository';
 import { RolePlayRepository } from 'src/repositories/role-play.repository';
 import SnowflakeId from 'snowflake-id';
 import { MessageRepository } from 'src/repositories/message.repository';
+import { ParticipantRepository } from 'src/repositories/participant.repository';
 import { Transactional } from '@nestjs-cls/transactional';
 
 @Injectable()
@@ -17,6 +18,7 @@ export class RolePlayService {
     private readonly starterRepository: StarterRepository,
     private readonly rolePlayRepository: RolePlayRepository,
     private readonly messageRepository: MessageRepository,
+    private readonly participantRepository: ParticipantRepository,
   ) {}
 
   @Transactional()
@@ -61,6 +63,14 @@ export class RolePlayService {
       senderId: userId,
       content: messageContent,
       form: messageForm,
+    });
+
+    await this.participantRepository.createParticipant({
+      id: snowflake.generate(),
+      chatId: chatId,
+      userId: userId,
+      chatIsMuted: false,
+      chatIsPinned: false,
     });
   }
 }
