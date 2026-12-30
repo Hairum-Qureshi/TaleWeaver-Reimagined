@@ -35,6 +35,15 @@ export class UserRepository {
     });
   }
 
+  async getUsernameById(userId: string) {
+    return await this.db.query.usersTable.findFirst({
+      where: eq(usersTable.id, userId),
+      columns: {
+        username: true,
+      },
+    });
+  }
+
   async getCachedUserById(id: string): Promise<UserPayload | undefined> {
     const key = `user:${id}`;
     const cachedUser = await this.cacheManager.get<UserPayload>(key);
