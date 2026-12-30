@@ -65,12 +65,16 @@ export class RolePlayService {
       form: messageForm,
     });
 
-    await this.participantRepository.createParticipant({
-      id: snowflake.generate(),
-      chatId: chatId,
-      userId: userId,
-      chatIsMuted: false,
-      chatIsPinned: false,
-    });
+    const ownerId = starter.owner_id;
+
+    for (const id of [userId, ownerId]) {
+      await this.participantRepository.createParticipant({
+        id: snowflake.generate(),
+        chatId,
+        userId: id,
+        chatIsMuted: false,
+        chatIsPinned: false,
+      });
+    }
   }
 }
