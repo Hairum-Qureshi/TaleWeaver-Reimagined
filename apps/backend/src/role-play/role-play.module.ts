@@ -7,6 +7,7 @@ import { RolePlayRepository } from 'src/repositories/role-play.repository';
 import { MessageRepository } from 'src/repositories/message.repository';
 import { ParticipantRepository } from 'src/repositories/participant.repository';
 import { NotificationRepository } from 'src/repositories/notification.repository';
+import { UserRepository } from 'src/repositories/user.repository';
 
 @Module({
   imports: [PostgresDatabaseModule],
@@ -18,6 +19,7 @@ import { NotificationRepository } from 'src/repositories/notification.repository
     MessageRepository,
     ParticipantRepository,
     NotificationRepository,
+    UserRepository,
   ],
 })
 export class RolePlayModule {}
