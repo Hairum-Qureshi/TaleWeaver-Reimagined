@@ -1,5 +1,4 @@
 import { WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
-import { StarterWithOwner } from '@repo/shared-types';
 import { Server } from 'socket.io';
 
 @WebSocketGateway()
