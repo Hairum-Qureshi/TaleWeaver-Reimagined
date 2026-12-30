@@ -13,6 +13,13 @@ export const providerEnum = pgEnum('provider', ['google', 'discord']);
 
 export const messageForm = pgEnum('message_form', ['OOC', 'IC']);
 
+export const notificationTypeEnum = pgEnum('notification_type', [
+  'starter_response',
+  'starter_like',
+  'new_follower',
+  'new_message',
+]);
+
 export const activityStatusEnum = pgEnum('activity_status', [
   'online',
   'offline',
@@ -217,6 +224,26 @@ export const reactionsTable = pgTable(
     unique('unique_message_reaction').on(table.message_id, table.user_id),
   ],
 );
+
+export const notificationsTable = pgTable('notifications', {
+  id: text('id').primaryKey(),
+  user_id: text('user_id')
+    .notNull()
+    .references(() => usersTable.id),
+  type: notificationTypeEnum('type').notNull(),
+  content: text('content').notNull(),
+  read: boolean('read').default(false).notNull(),
+  created_at: timestamp('created_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+  updated_at: timestamp('updated_at', {
+    withTimezone: true,
+  })
+    .defaultNow()
+    .notNull(),
+});
 
 export const participantsTable = pgTable(
   'participants',
