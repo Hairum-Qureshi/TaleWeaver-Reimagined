@@ -3,13 +3,15 @@ import {
   NotFoundException,
   BadRequestException,
 } from '@nestjs/common';
+import { NotificationRepository } from 'src/repositories/notification.repository';
 import { CreateRolePlayDto } from '../DTOs/create-role-play.dto';
 import { StarterRepository } from 'src/repositories/starter.repository';
 import { RolePlayRepository } from 'src/repositories/role-play.repository';
-import SnowflakeId from 'snowflake-id';
 import { MessageRepository } from 'src/repositories/message.repository';
 import { ParticipantRepository } from 'src/repositories/participant.repository';
 import { Transactional } from '@nestjs-cls/transactional';
+import { UserRepository } from 'src/repositories/user.repository';
+import { generateSnowflakeId } from 'src/utils/snowflake.util';
 
 @Injectable()
 export class RolePlayService {
@@ -18,12 +20,15 @@ export class RolePlayService {
     private readonly rolePlayRepository: RolePlayRepository,
     private readonly messageRepository: MessageRepository,
     private readonly participantRepository: ParticipantRepository,
+    private readonly notificationRepository: NotificationRepository,
+    private readonly userRepository: UserRepository,
   ) {}
 
+  // TODO - will need to handle checking whether the owner blocked the current user
   @Transactional()
   async createNewRolePlay(
     createRolePlayDto: CreateRolePlayDto,
-    userId: string,
+    currUserId: string,
   ) {
     const { starterId, messageContent, messageForm } = createRolePlayDto;
 
@@ -32,49 +37,61 @@ export class RolePlayService {
     if (!starter)
       throw new NotFoundException(`Starter with ID ${starterId} not found`);
 
-    if (starter.owner_id === userId)
+    if (starter.owner_id === currUserId)
       throw new BadRequestException(
         'Cannot create a role play with your own starter',
       );
 
     const exists = await this.rolePlayRepository.checkIfRolePlayExists(
-      userId,
+      currUserId,
       starterId,
     );
 
     if (exists) throw new BadRequestException('Role play already exists');
 
-    const snowflake = new SnowflakeId({
-      mid: 42,
-      offset: (2026 - 1970) * 31536000 * 1000,
-    });
-
-    const chatId = snowflake.generate();
+    const chatId = generateSnowflakeId();
 
     await this.rolePlayRepository.createChat({
       id: chatId,
-      initiatorId: userId,
+      initiatorId: currUserId,
       starterId,
     });
 
     await this.messageRepository.createMessage({
-      id: snowflake.generate(),
+      id: generateSnowflakeId(),
       chatId: chatId,
-      senderId: userId,
+      senderId: currUserId,
       content: messageContent,
       form: messageForm,
     });
 
     const ownerId = starter.owner_id;
 
-    for (const id of [userId, ownerId]) {
+    for (const uid of [currUserId, ownerId]) {
       await this.participantRepository.createParticipant({
-        id: snowflake.generate(),
+        id: generateSnowflakeId(),
         chatId,
-        userId: id,
+        userId: uid,
         chatIsMuted: false,
         chatIsPinned: false,
       });
     }
+
+    const username = await this.userRepository.getUsernameById(currUserId);
+
+    if (!username)
+      throw new NotFoundException(`User with ID ${currUserId} not found`);
+
+    await this.notificationRepository.createNotification({
+      id: generateSnowflakeId(),
+      userId: ownerId,
+      type: 'starter_response',
+      content: `@${username} responded to your starter`,
+      read: false,
+      createdAt: new Date(),
+      updatedAt: new Date(),
+    });
+
+    // emit to the owner's client that a new notification has been created
   }
 }
