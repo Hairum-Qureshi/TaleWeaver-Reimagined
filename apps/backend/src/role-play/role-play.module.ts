@@ -4,6 +4,7 @@ import { RolePlayController } from './role-play.controller';
 import { RolePlayService } from './role-play.service';
 import { StarterRepository } from '../repositories/starter.repository';
 import { RolePlayRepository } from 'src/repositories/role-play.repository';
+import { MessageRepository } from 'src/repositories/message.repository';
 
 @Module({
   controllers: [RolePlayController],
@@ -11,6 +12,7 @@ import { RolePlayRepository } from 'src/repositories/role-play.repository';
     RolePlayService,
     StarterRepository,
     RolePlayRepository,
+    MessageRepository,
     NeonDBProvider,
   ],
 })
