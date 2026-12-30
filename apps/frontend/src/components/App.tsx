@@ -74,6 +74,7 @@ export default function App() {
 							<Route path="/created-templates" element={<Templates />} />
 							<Route path="/role-players" element={<AllRolePlayers />} />
 							<Route path="/inbox" element={<Inbox />} />
+							<Route path="/inbox/:rpChatId/rp" element={<Inbox />} />
 						</Route>
 					</Route>
 
