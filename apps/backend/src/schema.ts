@@ -282,3 +282,24 @@ export const startersRelations = relations(startersTable, ({ one }) => ({
     references: [usersTable.id],
   }),
 }));
+
+export const chatsRelations = relations(chatsTable, ({ one }) => ({
+  starter: one(startersTable, {
+    fields: [chatsTable.starter_id],
+    references: [startersTable.id],
+  }),
+}));
+
+export const participantsRelations = relations(
+  participantsTable,
+  ({ one }) => ({
+    chat: one(chatsTable, {
+      fields: [participantsTable.chat_id],
+      references: [chatsTable.id],
+    }),
+    user: one(usersTable, {
+      fields: [participantsTable.user_id],
+      references: [usersTable.id],
+    }),
+  }),
+);
