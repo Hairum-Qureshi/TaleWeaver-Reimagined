@@ -8,8 +8,14 @@ import { ConfigService } from '@nestjs/config';
 import { Pool } from '@neondatabase/serverless';
 import { drizzle, type NeonDatabase } from 'drizzle-orm/neon-serverless';
 import * as schema from 'src/schema';
+import { TransactionalAdapterDrizzleOrm } from '@nestjs-cls/transactional-adapter-drizzle-orm';
+import * as transactional from '@nestjs-cls/transactional';
+import type * as postgresDb from 'src/providers/postgres-db';
 
 export type Database = NeonDatabase<typeof schema>;
+export type TransactionalDatabase = transactional.Transaction<
+  TransactionalAdapterDrizzleOrm<postgresDb.Database>
+>;
 
 export const NeonDBPoolProvider = {
   provide: 'NeonDBPool',
