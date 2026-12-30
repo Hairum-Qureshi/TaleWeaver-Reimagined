@@ -4,6 +4,7 @@ import { ConfigService } from '@nestjs/config';
 import type { Cache } from 'cache-manager';
 import crypto from 'crypto';
 import { CACHE_MANAGER } from '@nestjs/cache-manager';
+import * as cookie from 'cookie';
 
 @Injectable()
 export class TokensService {
@@ -57,7 +58,15 @@ export class TokensService {
     return crypto.createHash('sha256').update(refreshToken).digest('hex');
   }
 
-  async verifyWebSocketUser(accessToken: string) {
+  async verifyWebSocketUser(rawCookies: string | undefined) {
+    if (!rawCookies) throw new Error('Unauthorized: No cookies sent');
+
+    const parsedCookies = cookie.parse(rawCookies);
+    const accessToken = parsedCookies['accessToken'];
+
+    if (!accessToken)
+      return new UnauthorizedException('Unauthorized: Missing access token');
+
     if (!accessToken)
       throw new UnauthorizedException('Unauthorized: Missing access token');
 
