@@ -71,7 +71,7 @@ export class TokensService {
       throw new UnauthorizedException('Unauthorized: Missing access token');
 
     try {
-      const payload = await this.jwtService.verifyAsync(accessToken, {
+      const payload = await this.jwtService.verifyAsync(accessToken as string, {
         secret: this.configService.get<string>('JWT_ACCESS_SECRET'),
       });
 
