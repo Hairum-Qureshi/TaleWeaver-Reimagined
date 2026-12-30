@@ -3,15 +3,12 @@ import * as postgresDb from '../providers/postgres-db';
 import { chatsTable } from '../schema';
 import { eq, and } from 'drizzle-orm';
 import * as transactional from '@nestjs-cls/transactional';
-import { TransactionalAdapterDrizzleOrm } from '@nestjs-cls/transactional-adapter-drizzle-orm';
 
 @Injectable()
 export class RolePlayRepository {
   constructor(
     @transactional.InjectTransaction()
-    private readonly db: transactional.Transaction<
-      TransactionalAdapterDrizzleOrm<postgresDb.Database>
-    >,
+    private readonly db: postgresDb.TransactionalDatabase,
   ) {}
 
   async checkIfRolePlayExists(currUserId: string, starterId: string) {

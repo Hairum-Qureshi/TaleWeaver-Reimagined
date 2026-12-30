@@ -1,11 +1,13 @@
-import { Inject, Injectable } from '@nestjs/common';
+import { Injectable } from '@nestjs/common';
 import * as postgresDb from '../providers/postgres-db';
 import { messagesTable } from '../schema';
+import * as transactional from '@nestjs-cls/transactional';
 
 @Injectable()
 export class MessageRepository {
   constructor(
-    @Inject('NeonDBProvider') private readonly db: postgresDb.Database,
+    @transactional.InjectTransaction()
+    private readonly db: postgresDb.TransactionalDatabase,
   ) {}
 
   async createMessage({
@@ -13,21 +15,20 @@ export class MessageRepository {
     chatId,
     senderId,
     content,
+    form,
   }: {
     id: string;
     chatId: string;
     senderId: string;
     content: string;
+    form: 'OOC' | 'IC';
   }) {
-    const [message] = await this.db
-      .insert(messagesTable)
-      .values({
-        id,
-        chat_id: chatId,
-        sender_id: senderId,
-        content,
-      })
-      .returning();
-    return message;
+    await this.db.insert(messagesTable).values({
+      id,
+      chat_id: chatId,
+      sender_id: senderId,
+      content,
+      form,
+    });
   }
 }
