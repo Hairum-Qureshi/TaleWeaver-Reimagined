@@ -7,7 +7,7 @@ export class NotificationsGateway {
   server!: Server;
 
   // Emit a new notification to all connected clients
-  emitNewNotification() {
-    this.server.emit('notification:created');
+  emitNewNotification(userId: string) {
+    this.server.to(`user:${userId}`).emit('notification:created');
   }
 }
