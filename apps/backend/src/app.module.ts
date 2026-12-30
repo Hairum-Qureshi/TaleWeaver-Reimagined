@@ -8,7 +8,7 @@ import { CacheConfig } from './config/cache-config';
 import { StartersModule as GatewaysStartersModule } from './gateways/starters/starters.module';
 import { ConnectionModule } from './gateways/connection.module';
 import { StartersModule } from './starters/starters.module';
-import { RolePlayModule } from './chat/role-play.module';
+import { RolePlayModule } from './role-play/role-play.module';
 
 @Module({
   imports: [
