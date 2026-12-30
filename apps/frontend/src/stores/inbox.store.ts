@@ -7,26 +7,20 @@ type ChatState = {
 		username: string;
 		profilePicture: string;
 		userStatus: string | null;
-	};
+	} | null;
 	setStarterDetails: (details: {
 		starterId: string;
 		userId: string;
 		username: string;
 		profilePicture: string;
 		userStatus: string | null;
-	}) => void;
+	} | null) => void;
 	isComposing: boolean;
 	setIsComposing: (composing: boolean) => void;
 };
 
 export const useInboxStore = create<ChatState>(set => ({
-	starterDetails: {
-		starterId: "",
-		userId: "",
-		username: "",
-		profilePicture: "",
-		userStatus: null
-	},
+	starterDetails: null,
 	setStarterDetails: details => set({ starterDetails: details }),
 	isComposing: false,
 	setIsComposing: composing => set({ isComposing: composing })
