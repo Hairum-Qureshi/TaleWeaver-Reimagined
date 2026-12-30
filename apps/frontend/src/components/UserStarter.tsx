@@ -71,7 +71,8 @@ export default function UserStarter({
 							className="hover:cursor-pointer py-1 px-2 font-doppio bg-slate-800 text-sky-400  rounded-md mr-auto flex items-center gap-2 hover:bg-slate-700 active:bg-slate-800"
 							onClick={() => {
 								setStarterDetails({
-									id: starter.owner?.id as string,
+									starterId: starter.id,
+									userId: starter.owner?.id as string,
 									username: starter.owner?.username as string,
 									profilePicture: starter.owner?.profile_picture as string,
 									userStatus: starter.owner?.user_status
