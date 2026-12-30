@@ -12,6 +12,7 @@ import { ParticipantRepository } from 'src/repositories/participant.repository';
 import { Transactional } from '@nestjs-cls/transactional';
 import { UserRepository } from 'src/repositories/user.repository';
 import { generateSnowflakeId } from 'src/utils/snowflake.util';
+import { NotificationsGateway } from 'src/gateways/notifications/notifications.gateway';
 
 @Injectable()
 export class RolePlayService {
@@ -22,6 +23,7 @@ export class RolePlayService {
     private readonly participantRepository: ParticipantRepository,
     private readonly notificationRepository: NotificationRepository,
     private readonly userRepository: UserRepository,
+    private readonly notificationsGateway: NotificationsGateway,
   ) {}
 
   // TODO - will need to handle checking whether the owner blocked the current user
@@ -88,10 +90,9 @@ export class RolePlayService {
       type: 'starter_response',
       content: `@${username} responded to your starter`,
       read: false,
-      createdAt: new Date(),
-      updatedAt: new Date(),
     });
 
     // emit to the owner's client that a new notification has been created
+    this.notificationsGateway.emitNewNotification(ownerId);
   }
 }
