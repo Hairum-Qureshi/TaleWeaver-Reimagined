@@ -95,6 +95,6 @@ export class RolePlayService {
     // emit to the owner's client that a new notification has been created
     this.notificationsGateway.emitNewNotification(ownerId);
 
-    return `/inbox/${rpChatId}/rp`;
+    return rpChatId;
   }
 }
