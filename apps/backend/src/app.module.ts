@@ -9,10 +9,15 @@ import { StartersModule as GatewaysStartersModule } from './gateways/starters/st
 import { ConnectionModule } from './gateways/connection.module';
 import { StartersModule } from './starters/starters.module';
 import { RolePlayModule } from './role-play/role-play.module';
+import { ClsModule } from 'nestjs-cls';
+import { ClsPluginTransactional } from '@nestjs-cls/transactional';
+import { TransactionalAdapterDrizzleOrm } from '@nestjs-cls/transactional-adapter-drizzle-orm';
+import { PostgresDatabaseModule } from './providers/postgres-db';
 
 @Module({
   imports: [
     AuthModule,
+    PostgresDatabaseModule,
     ConfigModule.forRoot({
       isGlobal: true,
     }),
@@ -21,6 +26,21 @@ import { RolePlayModule } from './role-play/role-play.module';
     StartersModule,
     GatewaysStartersModule,
     RolePlayModule,
+    ClsModule.forRoot({
+      global: true,
+      middleware: {
+        mount: true,
+      },
+      plugins: [
+        new ClsPluginTransactional({
+          imports: [PostgresDatabaseModule],
+          adapter: new TransactionalAdapterDrizzleOrm({
+            drizzleInstanceToken: 'NeonDBProvider',
+          }),
+          enableTransactionProxy: true,
+        }),
+      ],
+    }),
   ],
   controllers: [AppController],
   providers: [AppService],
