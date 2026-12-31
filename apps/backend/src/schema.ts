@@ -151,7 +151,9 @@ export const chatsTable = pgTable(
   'chats',
   {
     id: text('id').primaryKey(),
-    latest_message: text('latest_message'),
+    latest_message_id: text('latest_message_id').references(
+      () => messagesTable.id,
+    ),
     starter_id: text('starter_id').references(() => startersTable.id),
     initiator_id: text('initiator_id')
       .notNull()
