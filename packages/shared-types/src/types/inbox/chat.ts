@@ -1,6 +1,6 @@
 type Chat = {
 	id: string;
-	latest_message: string | null;
+	latest_message_id: string;
 	starter_id: string | null;
 	initiator_id: string;
 	created_at: Date;
