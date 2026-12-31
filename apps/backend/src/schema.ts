@@ -295,6 +295,10 @@ export const chatsRelations = relations(chatsTable, ({ one, many }) => ({
     references: [usersTable.id],
   }),
   participants: many(participantsTable),
+  latest_message: one(messagesTable, {
+    fields: [chatsTable.latest_message_id],
+    references: [messagesTable.id],
+  }),
 }));
 
 export const participantsRelations = relations(
