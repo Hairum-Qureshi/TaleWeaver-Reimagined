@@ -7,10 +7,14 @@ interface SocketStore {
 	socket: Socket | null;
 	connectSocket: () => void;
 	disconnectSocket: () => void;
+	setConnectedUsers: (users: string[]) => void;
+	connectedUsers: string[];
 }
 
 const useSocketStore = create<SocketStore>((set, get) => ({
 	socket: null,
+	setConnectedUsers: (users: string[]) => set({ connectedUsers: users }),
+	connectedUsers: [],
 
 	connectSocket: () => {
 		const socket = io(import.meta.env.VITE_BACKEND_URL, {
@@ -24,6 +28,15 @@ const useSocketStore = create<SocketStore>((set, get) => ({
 				await queryClient.invalidateQueries({
 					queryKey: getGetAllStartersQueryKey()
 				});
+			});
+
+			socket.on("notification:created", async () => {
+				// TODO - refetch the current user's notifications cache when made
+				console.log("You got a notification!");
+			});
+
+			socket.on("connectedUsers", data => {
+				get().setConnectedUsers(data.users);
 			});
 		});
 
