@@ -1,7 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import * as postgresDb from '../providers/postgres-db';
-import { chatsTable } from '../schema';
-import { eq, and } from 'drizzle-orm';
+import { chatsTable, participantsTable } from '../schema';
+import { eq, and, ne } from 'drizzle-orm';
 import * as transactional from '@nestjs-cls/transactional';
 
 @Injectable()
@@ -22,23 +22,6 @@ export class RolePlayRepository {
     return rolePlay;
   }
 
-  async getChatById(id: string) {
-    const chat = await this.db.query.chatsTable.findFirst({
-      where: eq(chatsTable.id, id),
-      with: {
-        owner: {
-          columns: {
-            id: true,
-            username: true,
-            profile_picture: true,
-            user_status: true,
-          },
-        },
-      },
-    });
-    return chat;
-  }
-
   async createChat({
     id,
     initiatorId,
@@ -52,6 +35,29 @@ export class RolePlayRepository {
       id,
       starter_id: starterId,
       initiator_id: initiatorId,
+    });
+  }
+
+  async getAllCurrentUserRolePlays(currUserId: string) {
+    return await this.db.query.participantsTable.findMany({
+      where: eq(participantsTable.user_id, currUserId),
+      with: {
+        chat: {
+          with: {
+            participants: {
+              where: ne(participantsTable.user_id, currUserId),
+              with: {
+                user: {
+                  columns: {
+                    id: true,
+                    username: true,
+                  },
+                },
+              },
+            },
+          },
+        },
+      },
     });
   }
 
