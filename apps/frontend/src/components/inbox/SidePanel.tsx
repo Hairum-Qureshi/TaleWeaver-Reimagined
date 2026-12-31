@@ -51,7 +51,7 @@ export default function SidePanel() {
 								username={partner.user.username}
 								messagePreview={latestMessage?.content ?? ""}
 								latestMessageTime={latestMessage?.created_at ?? ""}
-								isActive={connectedUsers.includes(partner.user.id)}
+								isActive={connectedUsers.has(partner.user.id)}
 							/>
 						</Link>
 					);
