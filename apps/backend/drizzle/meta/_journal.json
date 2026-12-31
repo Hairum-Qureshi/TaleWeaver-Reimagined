@@ -127,6 +127,13 @@
       "when": 1798657080274,
       "tag": "0017_tough_ted_forrester",
       "breakpoints": true
+    },
+    {
+      "idx": 18,
+      "version": "7",
+      "when": 1798686246321,
+      "tag": "0018_exotic_guardian",
+      "breakpoints": true
     }
   ]
 }
