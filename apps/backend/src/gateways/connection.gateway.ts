@@ -33,7 +33,7 @@ export class ConnectionGateway {
 
     const connectedUsers = this.getConnectedUsers();
 
-    client.emit('connectedUsers', {
+    this.server.emit('connectedUsers', {
       users: connectedUsers,
     });
   }
