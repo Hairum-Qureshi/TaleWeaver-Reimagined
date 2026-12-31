@@ -51,22 +51,23 @@ export class RolePlayService {
 
     if (exists) throw new BadRequestException('Role play already exists');
 
-    const rpChatId = generateSnowflakeId();
+    const rpChatId = generateSnowflakeId() as string;
 
-    const messageId = await this.messageRepository.createMessage({
+    await this.rolePlayRepository.createChat({
+      id: rpChatId,
+      initiatorId: currUserId,
+      starterId,
+    });
+
+    const messageId = (await this.messageRepository.createMessage({
       id: generateSnowflakeId(),
       chatId: rpChatId,
       senderId: currUserId,
       content: messageContent,
       form: messageForm,
-    });
+    })) as string;
 
-    await this.rolePlayRepository.createChat({
-      id: rpChatId,
-      latestMessageId: messageId,
-      initiatorId: currUserId,
-      starterId,
-    });
+    await this.rolePlayRepository.updateLatestMessage(rpChatId, messageId);
 
     const ownerId = starter.owner_id;
 
