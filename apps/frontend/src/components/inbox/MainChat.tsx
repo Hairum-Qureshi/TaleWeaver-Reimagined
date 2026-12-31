@@ -3,7 +3,12 @@ import { useNavigate } from "react-router-dom";
 import MainChatHeader from "./MainChatHeader";
 import { FiSmile, FiSend } from "react-icons/fi";
 import { useInboxStore } from "../../stores/inbox.store";
-import { useCreateNewRolePlay } from "../../api/generated";
+import {
+	getCreateNewRolePlayMutationKey,
+	getGetAllRolePlaysQueryKey,
+	useCreateNewRolePlay
+} from "../../api/generated";
+import { queryClient } from "../../lib/queryClient";
 
 export default function MainChat() {
 	const [showMenu, setShowMenu] = useState(false);
@@ -133,11 +138,19 @@ export default function MainChat() {
 												}
 											},
 											{
-												onSuccess: rpLink => {
+												onSuccess: async rpLink => {
 													console.log(rpLink);
 													navigate(`/inbox/${rpLink}/rp`);
 													setMessageContent("");
 													setStarterDetails(null);
+													await Promise.all([
+														queryClient.invalidateQueries({
+															queryKey: getGetAllRolePlaysQueryKey()
+														}),
+														queryClient.invalidateQueries({
+															queryKey: getCreateNewRolePlayMutationKey()
+														})
+													]);
 												},
 												onError: error => {
 													console.error(error);
