@@ -49,7 +49,35 @@ export class RolePlayService {
       starterId,
     );
 
-    if (exists) throw new BadRequestException('Role play already exists');
+    const username = await this.userRepository.getUsernameById(currUserId);
+
+    if (exists) {
+      const rpChatId = exists.id as string;
+      const ownerId = starter.owner_id;
+
+      const messageId = (await this.messageRepository.createMessage({
+        id: generateSnowflakeId(),
+        chatId: rpChatId,
+        senderId: currUserId,
+        content: messageContent,
+        form: messageForm,
+      })) as string;
+
+      await this.rolePlayRepository.updateLatestMessage(rpChatId, messageId);
+
+      await this.notificationRepository.createNotification({
+        id: generateSnowflakeId(),
+        userId: ownerId,
+        type: 'starter_response',
+        content: `@${username} responded to your starter`,
+        read: false,
+      });
+
+      // emit to the owner's client that a new notification has been created
+      this.notificationsGateway.emitNewNotification(ownerId);
+
+      return rpChatId;
+    }
 
     const rpChatId = generateSnowflakeId() as string;
 
@@ -80,8 +108,6 @@ export class RolePlayService {
         chatIsPinned: false,
       });
     }
-
-    const username = await this.userRepository.getUsernameById(currUserId);
 
     if (!username)
       throw new NotFoundException(`User with ID ${currUserId} not found`);
