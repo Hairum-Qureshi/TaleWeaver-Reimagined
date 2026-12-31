@@ -1,6 +1,14 @@
+import type { RolePlay } from "@repo/shared-types";
+import { useGetAllRolePlays } from "../../api/generated";
 import RolePlayCard from "./RolePlayCard";
+import { Link } from "react-router-dom";
 
 export default function SidePanel() {
+	const { data: rolePlays, isPending: roleplaysIsPending } =
+		useGetAllRolePlays();
+
+	console.log(rolePlays);
+
 	return (
 		<div
 			className="w-[22%] overflow-y-auto [&::-webkit-scrollbar]:w-2
@@ -17,10 +25,36 @@ export default function SidePanel() {
 					className="w-full px-2 py-1 bg-black/20 border rounded-md text-white outline-none border-slate-700"
 				/>
 			</div>
-			<p className="text-center flex items-center justify-center my-20 font-doppio text-sm text-gray-400">You currently don't have any Role-Plays. Respond to a starter to view it here.</p>
-			{/* <RolePlayCard />
-			<RolePlayCard />
-			<RolePlayCard /> */}
+			{rolePlays && !rolePlays.length ? (
+				<p className="text-center flex items-center justify-center my-20 font-doppio text-sm text-gray-400">
+					You currently don't have any Role-Plays. Respond to a starter to view
+					it here.
+				</p>
+			) : roleplaysIsPending ? (
+				<p className="text-center flex items-center justify-center my-20 font-doppio text-sm text-gray-400">
+					Loading role-plays...
+				</p>
+			) : (
+				(rolePlays as unknown as RolePlay[])?.map(rolePlay => {
+					const { chat } = rolePlay;
+					const partner = chat.participants[0];
+					const latestMessage = chat.latest_message;
+
+					if (!partner) return null;
+
+					return (
+						<Link to={`/inbox/${chat.id}/rp`} draggable={false}>
+							<RolePlayCard
+								key={chat.id}
+								profilePicture={partner.user.profile_picture}
+								username={partner.user.username}
+								messagePreview={latestMessage?.content ?? ""}
+								latestMessageTime={latestMessage?.created_at ?? ""}
+							/>
+						</Link>
+					);
+				})
+			)}
 		</div>
 	);
 }
