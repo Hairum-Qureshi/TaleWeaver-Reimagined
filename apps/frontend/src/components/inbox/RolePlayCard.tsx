@@ -4,12 +4,27 @@ import { MdOutlineLogout } from "react-icons/md";
 import { IoPin } from "react-icons/io5";
 import { FaBell } from "react-icons/fa";
 import { FaBellSlash } from "react-icons/fa6";
+import { formatDistanceToNowStrict } from "date-fns/formatDistanceToNowStrict";
 
 const ACTION_WIDTH = 180;
 const SWIPE_THRESHOLD = 60;
 
-export default function RolePlayCard() {
+export default function RolePlayCard({
+	profilePicture,
+	username,
+	messagePreview,
+	latestMessageTime
+}: {
+	profilePicture: string;
+	username: string;
+	messagePreview: string;
+	latestMessageTime: string;
+}) {
 	const [isOpen, setIsOpen] = useState(false);
+	// TODO - need to show pinned icon
+	// TODO - need to update the last sent message time
+	// TODO - need to add a notification bubble
+	// TODO - display user's activity status
 
 	return (
 		<div className="relative overflow-hidden border border-gray-700">
@@ -76,19 +91,26 @@ export default function RolePlayCard() {
 				className="relative z-10 p-3 flex flex-row bg-gray-900 touch-pan-y cursor-grab active:cursor-grabbing select-none"
 			>
 				<img
-					src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuMkCDwhnXqeBWSpz1wff8IpFq3qyNv3cFODGE-G-OSg&s=10"
+					src={profilePicture}
+					referrerPolicy="no-referrer"
 					draggable={false}
 					className="w-10 h-10 object-cover rounded-full shrink-0"
 				/>
 
 				<div className="flex flex-col gap-1 ml-3 min-w-0 flex-1">
-					<p className="text-sm text-gray-400">@username</p>
+					<p className="text-sm text-gray-400">@{username}</p>
 
-					<p className="text-xs text-gray-500 truncate">
-						Message preview goes here...
-					</p>
+					<p className="text-xs text-gray-500 truncate">{messagePreview}</p>
 				</div>
-				<div className="ml-2 text-xs text-gray-500 shrink-0">2h ago</div>
+				<div className="ml-2 text-xs text-gray-500 shrink-0">
+					{formatDistanceToNowStrict(new Date(latestMessageTime), {
+						addSuffix: true
+					})
+						.replace(/\bseconds?\b/g, "sec")
+						.replace(/\bminutes?\b/g, "min.")
+						.replace("hours", "hrs")
+						.replace("hour", "hr.")}
+				</div>
 			</motion.div>
 		</div>
 	);
