@@ -8,6 +8,7 @@ import {
   IsOptional,
   IsNumberString,
   IsDefined,
+  IsIn,
   ValidateNested,
 } from 'class-validator';
 
@@ -68,6 +69,28 @@ export class RolePlayParticipantWithUserDto extends RolePlayParticipantDto {
   user!: RolePlayUserDto;
 }
 
+export class RolePlayMessageDto {
+  @ApiProperty({ type: String })
+  @IsNumberString()
+  id!: string;
+
+  @ApiProperty({ type: String })
+  @IsString()
+  content!: string;
+
+  @ApiProperty({ enum: ['IC', 'OOC'] })
+  @IsIn(['IC', 'OOC'])
+  form!: 'IC' | 'OOC';
+
+  @ApiProperty({ type: String, format: 'date-time' })
+  @IsDateString()
+  created_at!: string;
+
+  @ApiProperty({ type: String, format: 'date-time' })
+  @IsDateString()
+  updated_at!: string;
+}
+
 export class RolePlayChatDto {
   @ApiProperty({ type: String })
   @IsNumberString()
@@ -76,7 +99,7 @@ export class RolePlayChatDto {
   @ApiProperty({ type: String, nullable: true })
   @IsOptional()
   @IsNumberString()
-  latest_message!: string | null;
+  latest_message_id!: string | null;
 
   @ApiProperty({ type: String })
   @IsNumberString()
@@ -102,6 +125,15 @@ export class RolePlayChatDto {
   @IsOptional()
   @IsDateString()
   ended_at!: string | null;
+
+  @ApiProperty({
+    type: () => RolePlayMessageDto,
+    nullable: true,
+  })
+  @IsOptional()
+  @ValidateNested()
+  @Type(() => RolePlayMessageDto)
+  latest_message!: RolePlayMessageDto | null;
 
   @ApiProperty({ type: () => [RolePlayParticipantWithUserDto] })
   @IsArray()
