@@ -8,13 +8,13 @@ interface SocketStore {
 	connectSocket: () => void;
 	disconnectSocket: () => void;
 	setConnectedUsers: (users: string[]) => void;
-	connectedUsers: string[];
+	connectedUsers: Set<string>;
 }
 
 const useSocketStore = create<SocketStore>((set, get) => ({
 	socket: null,
-	setConnectedUsers: (users: string[]) => set({ connectedUsers: users }),
-	connectedUsers: [],
+	setConnectedUsers: (users: string[]) => set({ connectedUsers: new Set(users) }),
+	connectedUsers: new Set(),
 
 	connectSocket: () => {
 		const socket = io(import.meta.env.VITE_BACKEND_URL, {
