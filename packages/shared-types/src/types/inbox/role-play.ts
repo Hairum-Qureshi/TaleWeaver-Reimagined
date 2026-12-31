@@ -19,14 +19,23 @@ type RolePlayParticipantWithUser = RolePlayParticipant & {
 	user: RolePlayUser;
 };
 
+type RolePlayMessage = {
+	id: string;
+	content: string;
+	form: "IC" | "OOC";
+	created_at: string;
+	updated_at: string;
+};
+
 type RolePlayChat = {
 	id: string;
-	latest_message: string | null;
+	latest_message_id: string | null;
 	starter_id: string;
 	initiator_id: string;
 	created_at: string;
 	updated_at: string;
 	ended_at: string | null;
+	latest_message: RolePlayMessage | null;
 	participants: RolePlayParticipantWithUser[];
 };
 
@@ -38,6 +47,7 @@ export type {
 	RolePlayUser,
 	RolePlayParticipant,
 	RolePlayParticipantWithUser,
+	RolePlayMessage,
 	RolePlayChat,
 	RolePlay
 };
