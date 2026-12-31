@@ -5,17 +5,27 @@
  * OpenAPI spec version: 1.0
  */
 import {
-  useMutation
+  useMutation,
+  useQuery
 } from '@tanstack/react-query';
 import type {
+  DataTag,
+  DefinedInitialDataOptions,
+  DefinedUseQueryResult,
   MutationFunction,
   QueryClient,
+  QueryFunction,
+  QueryKey,
+  UndefinedInitialDataOptions,
   UseMutationOptions,
-  UseMutationResult
+  UseMutationResult,
+  UseQueryOptions,
+  UseQueryResult
 } from '@tanstack/react-query';
 
 import type {
-  CreateRolePlayDto
+  CreateRolePlayDto,
+  RolePlayChatDto
 } from '../models';
 
 import { customInstance } from '../../../lib/mutator';
@@ -45,6 +55,21 @@ const getHeaders = (...sources: (RequestInit['headers'] | Record<string, string 
   return Object.fromEntries(layers.reverse().flat()) as Extract<RequestInit['headers'], Record<string, unknown>>;
 };
 
+
+const withQueryKey = <T extends object, K>(query: T, queryKey: K): T & { queryKey: K } => {
+  const result = { queryKey } as T & { queryKey: K };
+  for (const key of Object.keys(query)) {
+    // The explicit queryKey always wins, matching the previous
+    // `{ ...query, queryKey }` spread where it was set last.
+    if (key === 'queryKey') continue;
+    Object.defineProperty(result, key, {
+      enumerable: true,
+      configurable: true,
+      get: () => (query as Record<string, unknown>)[key],
+    });
+  }
+  return result;
+};
 
 export const getCreateNewRolePlayUrl = () => {
 
@@ -113,3 +138,97 @@ const {mutation: mutationOptions, request: requestOptions} = options ?
       > => {
       return useMutation(getCreateNewRolePlayMutationOptions(options), queryClient);
     }
+    export const getGetAllRolePlaysUrl = () => {
+
+
+
+
+  return `/api/role-play/all`
+}
+
+export const getAllRolePlays = async ( options?: Parameters<typeof customInstance>[1]): Promise<RolePlayChatDto[]> => {
+
+  return customInstance<RolePlayChatDto[]>(getGetAllRolePlaysUrl(),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetAllRolePlaysQueryKey = () => {
+    const queryKey = [
+    `/api/role-play/all`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getAllRolePlays>>, ErrorType<unknown>>;
+    }
+
+
+export const getGetAllRolePlaysQueryOptions = <TData = Awaited<ReturnType<typeof getAllRolePlays>>, TError = ErrorType<unknown>>( options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllRolePlays>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetAllRolePlaysQueryKey();
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getAllRolePlays>>> = ({ signal }) => getAllRolePlays({ signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getAllRolePlays>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> }
+}
+
+export type GetAllRolePlaysQueryResult = NonNullable<Awaited<ReturnType<typeof getAllRolePlays>>>
+export type GetAllRolePlaysQueryError = ErrorType<unknown>
+
+
+export function useGetAllRolePlays<TData = Awaited<ReturnType<typeof getAllRolePlays>>, TError = ErrorType<unknown>>(
+  options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllRolePlays>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAllRolePlays>>,
+          TError,
+          Awaited<ReturnType<typeof getAllRolePlays>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> }
+export function useGetAllRolePlays<TData = Awaited<ReturnType<typeof getAllRolePlays>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllRolePlays>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getAllRolePlays>>,
+          TError,
+          Awaited<ReturnType<typeof getAllRolePlays>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> }
+export function useGetAllRolePlays<TData = Awaited<ReturnType<typeof getAllRolePlays>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllRolePlays>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> }
+export function useGetAllRolePlays<TData = Awaited<ReturnType<typeof getAllRolePlays>>, TError = ErrorType<unknown>>(
+  options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getAllRolePlays>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> } {
+
+  const queryOptions = getGetAllRolePlaysQueryOptions(options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
