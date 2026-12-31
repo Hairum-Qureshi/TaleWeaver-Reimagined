@@ -32,7 +32,8 @@ export class MessageRepository {
         content,
         form,
       })
-      .returning();
+      .returning({ id: messagesTable.id });
+
     return message.id;
   }
 }
