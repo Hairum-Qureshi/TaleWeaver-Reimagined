@@ -13,7 +13,8 @@ interface SocketStore {
 
 const useSocketStore = create<SocketStore>((set, get) => ({
 	socket: null,
-	setConnectedUsers: (users: string[]) => set({ connectedUsers: new Set(users) }),
+	setConnectedUsers: (users: string[]) =>
+		set({ connectedUsers: new Set(users) }),
 	connectedUsers: new Set(),
 
 	connectSocket: () => {
@@ -23,21 +24,21 @@ const useSocketStore = create<SocketStore>((set, get) => ({
 
 		socket.on("connect", () => {
 			console.log("Connected:", socket.id);
+		});
 
-			socket.on("starter:created", async () => {
-				await queryClient.invalidateQueries({
-					queryKey: getGetAllStartersQueryKey()
-				});
+		socket.on("starter:created", async () => {
+			await queryClient.invalidateQueries({
+				queryKey: getGetAllStartersQueryKey()
 			});
+		});
 
-			socket.on("notification:created", async () => {
-				// TODO - refetch the current user's notifications cache when made
-				console.log("You got a notification!");
-			});
+		socket.on("notification:created", async () => {
+			// TODO - refetch the current user's notifications cache when made
+			console.log("You got a notification!");
+		});
 
-			socket.on("connectedUsers", data => {
-				get().setConnectedUsers(data.users);
-			});
+		socket.on("connectedUsers", data => {
+			get().setConnectedUsers(data.users);
 		});
 
 		socket.on("connect_error", err => {
