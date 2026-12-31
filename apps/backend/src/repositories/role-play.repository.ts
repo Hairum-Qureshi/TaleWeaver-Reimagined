@@ -51,6 +51,7 @@ export class RolePlayRepository {
                   columns: {
                     id: true,
                     username: true,
+                    profile_picture: true,
                   },
                 },
               },

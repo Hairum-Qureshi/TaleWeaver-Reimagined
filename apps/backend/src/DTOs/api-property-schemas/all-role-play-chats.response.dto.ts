@@ -19,6 +19,10 @@ export class RolePlayUserDto {
   @ApiProperty({ type: String })
   @IsString()
   username!: string;
+
+  @ApiProperty({ type: String })
+  @IsString()
+  profile_picture!: string;
 }
 
 export class RolePlayParticipantDto {

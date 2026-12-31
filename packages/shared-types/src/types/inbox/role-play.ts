@@ -1,6 +1,7 @@
 type RolePlayUser = {
 	id: string;
 	username: string;
+	profile_picture: string;
 };
 
 type RolePlayParticipant = {
@@ -38,5 +39,5 @@ export type {
 	RolePlayParticipant,
 	RolePlayParticipantWithUser,
 	RolePlayChat,
-	RolePlay,
+	RolePlay
 };
