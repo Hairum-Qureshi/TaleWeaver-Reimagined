@@ -25,18 +25,15 @@ export class RolePlayRepository {
   async createChat({
     id,
     initiatorId,
-    latestMessageId,
     starterId,
   }: {
     id: string;
     initiatorId: string;
-    latestMessageId: string;
     starterId: string;
   }) {
     await this.db.insert(chatsTable).values({
       id,
       starter_id: starterId,
-      latest_message_id: latestMessageId,
       initiator_id: initiatorId,
     });
   }
@@ -47,6 +44,15 @@ export class RolePlayRepository {
       with: {
         chat: {
           with: {
+            latest_message: {
+              columns: {
+                id: true,
+                content: true,
+                form: true,
+                created_at: true,
+                updated_at: true,
+              },
+            },
             participants: {
               where: ne(participantsTable.user_id, currUserId),
               with: {
@@ -63,6 +69,13 @@ export class RolePlayRepository {
         },
       },
     });
+  }
+
+  async updateLatestMessage(chatId: string, messageId: string) {
+    await this.db
+      .update(chatsTable)
+      .set({ latest_message_id: messageId })
+      .where(eq(chatsTable.id, chatId));
   }
 
   //   async updateStarter(id: string, updateData: Partial<Starter>): Promise<SafeStarter> {
