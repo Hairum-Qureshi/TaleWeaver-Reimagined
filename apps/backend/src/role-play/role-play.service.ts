@@ -53,19 +53,19 @@ export class RolePlayService {
 
     const rpChatId = generateSnowflakeId();
 
-    await this.rolePlayRepository.createChat({
-      id: rpChatId,
-      latestMessage: messageContent,
-      initiatorId: currUserId,
-      starterId,
-    });
-
-    await this.messageRepository.createMessage({
+    const messageId = await this.messageRepository.createMessage({
       id: generateSnowflakeId(),
       chatId: rpChatId,
       senderId: currUserId,
       content: messageContent,
       form: messageForm,
+    });
+
+    await this.rolePlayRepository.createChat({
+      id: rpChatId,
+      latestMessageId: messageId,
+      initiatorId: currUserId,
+      starterId,
     });
 
     const ownerId = starter.owner_id;
