@@ -23,12 +23,16 @@ export class MessageRepository {
     content: string;
     form: 'OOC' | 'IC';
   }) {
-    await this.db.insert(messagesTable).values({
-      id,
-      chat_id: chatId,
-      sender_id: senderId,
-      content,
-      form,
-    });
+    const [message] = await this.db
+      .insert(messagesTable)
+      .values({
+        id,
+        chat_id: chatId,
+        sender_id: senderId,
+        content,
+        form,
+      })
+      .returning();
+    return message.id;
   }
 }
