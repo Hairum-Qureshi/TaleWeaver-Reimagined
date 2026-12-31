@@ -24,7 +24,7 @@ const notAllowedInStarters = [
 	"No mentions of wanting to role-play on other platforms",
 	"No memes, venting, or drama about other users",
 	"No text written or rewritten by AI",
-	"Content written in any language other than English"
+	"No Content written in any language other than English"
 ];
 
 export default function StarterRules() {
