@@ -25,15 +25,18 @@ export class RolePlayRepository {
   async createChat({
     id,
     initiatorId,
+    latestMessage,
     starterId,
   }: {
     id: string;
     initiatorId: string;
+    latestMessage: string;
     starterId: string;
   }) {
     await this.db.insert(chatsTable).values({
       id,
       starter_id: starterId,
+      latest_message: latestMessage,
       initiator_id: initiatorId,
     });
   }

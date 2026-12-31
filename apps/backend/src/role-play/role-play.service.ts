@@ -55,6 +55,7 @@ export class RolePlayService {
 
     await this.rolePlayRepository.createChat({
       id: rpChatId,
+      latestMessage: messageContent,
       initiatorId: currUserId,
       starterId,
     });
@@ -96,5 +97,9 @@ export class RolePlayService {
     this.notificationsGateway.emitNewNotification(ownerId);
 
     return rpChatId;
+  }
+
+  async getAllRolePlays(currUserId: string) {
+    return this.rolePlayRepository.getAllCurrentUserRolePlays(currUserId);
   }
 }
