@@ -2,10 +2,13 @@ import type { RolePlay } from "@repo/shared-types";
 import { useGetAllRolePlays } from "../../api/generated";
 import RolePlayCard from "./RolePlayCard";
 import { Link } from "react-router-dom";
+import useSocketStore from "../../stores/socket.store";
 
 export default function SidePanel() {
 	const { data: rolePlays, isPending: roleplaysIsPending } =
 		useGetAllRolePlays();
+
+	const connectedUsers = useSocketStore(state => state.connectedUsers);
 
 	return (
 		<div
@@ -48,6 +51,7 @@ export default function SidePanel() {
 								username={partner.user.username}
 								messagePreview={latestMessage?.content ?? ""}
 								latestMessageTime={latestMessage?.created_at ?? ""}
+								isActive={connectedUsers.includes(partner.user.id)}
 							/>
 						</Link>
 					);
