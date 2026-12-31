@@ -1,10 +1,19 @@
-import { Socket } from 'socket.io';
-import { WebSocketGateway } from '@nestjs/websockets';
+import { Socket, Server } from 'socket.io';
+import { WebSocketGateway, WebSocketServer } from '@nestjs/websockets';
 import { TokensService } from 'src/auth/services/tokens.service';
 
 @WebSocketGateway()
 export class ConnectionGateway {
   constructor(private readonly tokensService: TokensService) {}
+
+  @WebSocketServer()
+  private server!: Server;
+
+  private getConnectedUsers() {
+    return [...this.server.sockets.adapter.rooms.keys()]
+      .filter((room) => room.startsWith('user:'))
+      .map((room) => room.replace('user:', ''));
+  }
 
   async handleConnection(client: Socket) {
     const rawCookies = client.handshake.headers.cookie;
@@ -21,9 +30,22 @@ export class ConnectionGateway {
       message: 'Successfully connected to WebSocket gateway',
       socketId: client.id,
     });
+
+    const connectedUsers = this.getConnectedUsers();
+
+    client.emit('connectedUsers', {
+      users: connectedUsers,
+    });
   }
 
   handleDisconnect(client: Socket) {
     console.log(`Client disconnected: ${client.id}`);
+
+    const connectedUsers = this.getConnectedUsers();
+    console.log('in disconnect:', connectedUsers);
+
+    this.server.emit('connectedUsers', {
+      users: connectedUsers,
+    });
   }
 }
