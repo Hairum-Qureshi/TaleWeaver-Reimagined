@@ -7,8 +7,6 @@ export default function SidePanel() {
 	const { data: rolePlays, isPending: roleplaysIsPending } =
 		useGetAllRolePlays();
 
-	console.log(rolePlays);
-
 	return (
 		<div
 			className="w-[22%] overflow-y-auto [&::-webkit-scrollbar]:w-2
