@@ -1,6 +1,7 @@
 import {
   Inject,
   Injectable,
+  Logger,
   Module,
   OnApplicationShutdown,
 } from '@nestjs/common';
@@ -21,9 +22,19 @@ export const NeonDBPoolProvider = {
   provide: 'NeonDBPool',
   inject: [ConfigService],
   useFactory: (configService: ConfigService) => {
-    return new Pool({
+    const pool = new Pool({
       connectionString: configService.get<string>('NEON_DB_URL')!,
     });
+
+    pool.on('error', (error: Error) => {
+      Logger.error(
+        'Unexpected error on an idle NeonDB connection',
+        error.stack,
+        'NeonDBPool',
+      );
+    });
+
+    return pool;
   },
 };
 
