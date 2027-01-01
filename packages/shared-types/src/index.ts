@@ -7,4 +7,16 @@ export type { Chat } from "./types/inbox/chat.js";
 export type { Message } from "./types/inbox/message.js";
 export type { Reaction } from "./types/inbox/reaction.js";
 export type { Participant } from "./types/inbox/participant.js";
+export type {
+	RolePlayUser,
+	RolePlayParticipant,
+	RolePlayParticipantWithUser,
+	RolePlayChat,
+	RolePlay,
+} from "./types/inbox/role-play.js";
+export type {
+	RolePlayStarter,
+	RolePlayChatMessage,
+	RolePlayChatDetails,
+} from "./types/inbox/role-play-chat-details.js";
 export type { Notification } from "./types/notification.js";
