@@ -1,12 +1,26 @@
 import { CiGlobe } from "react-icons/ci";
 import { IoCheckmarkDoneOutline } from "react-icons/io5";
+import { format } from "date-fns";
+import { getTimezoneOffset } from "../../lib/timezone-offset-finder";
 
 export default function ChatBubble({
 	isOOC,
-	you
+	you,
+	content,
+	senderPfp,
+	sentAt,
+	messageIsPinned,
+	isLastMessage,
+	partnerTimezone
 }: {
 	isOOC: boolean;
-	you?: boolean;
+	you: boolean;
+	content: string;
+	senderPfp: string;
+	sentAt: string;
+	messageIsPinned: boolean;
+	isLastMessage: boolean;
+	partnerTimezone: string;
 }) {
 	// TODO - Implement right click custom context menu for:
 	// * Editing message/
@@ -15,6 +29,14 @@ export default function ChatBubble({
 	// * Reacting to message
 	// * Changing message to OOC/IC
 
+	// TODO - handle UI for showing a pinned message
+
+	const currUserTimezoneOffset = getTimezoneOffset(
+		Intl.DateTimeFormat().resolvedOptions().timeZone
+	);
+	const timezoneOffset = getTimezoneOffset(partnerTimezone);
+	const difference = timezoneOffset - currUserTimezoneOffset;
+
 	return (
 		<div
 			className={`flex w-3/4 min-w-0 gap-3 p-2 ${
@@ -22,7 +44,7 @@ export default function ChatBubble({
 			}`}
 		>
 			<img
-				src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTuMkCDwhnXqeBWSpz1wff8IpFq3qyNv3cFODGE-G-OSg&s=10"
+				src={senderPfp}
 				draggable={false}
 				className={`${!you ? "w-10 h-10 object-cover rounded-full shrink-0" : "w-10 h-10 object-cover rounded-full shrink-0"}`}
 			/>
@@ -36,8 +58,7 @@ export default function ChatBubble({
 						</p>
 					)}
 					<p className="text-white font-doppio text-sm wrap-anywhere whitespace-pre-wrap">
-						Your message content here.
-						loremawrawrawrwarwloremawrawrawrwarwarwarawrloremawrawrawrwarwarwarawrloremawrawrawrwarwarwarawrloremawrawrawrwarwarwarawrloremawrawrawrwarwarwarawrarwarawr
+						{content}
 					</p>
 				</div>
 				<div
@@ -45,14 +66,28 @@ export default function ChatBubble({
 						you ? "self-start flex-row" : "self-end flex-row-reverse"
 					}`}
 				>
-					<IoCheckmarkDoneOutline className="text-slate-300 text-sm shrink-0" />
+					{isLastMessage && (
+						<IoCheckmarkDoneOutline className="text-slate-300 text-sm shrink-0" />
+					)}
 					<p className="text-white flex flex-row items-center font-doppio text-xs my-1 bg-gray-900 w-fit px-1 rounded-md">
-						10:30 PM{" "}
+						{format(new Date(sentAt), "hh:mm a")}{" "}
 						{!you && (
-							<span className="text-gray-400 flex flex-row items-center ml-1">
-								<span className="text-white">{" /"}</span>
-								<CiGlobe className="inline mx-1 text-slate-300" />
-								<span>+2 hrs</span>
+							<span className="flex flex-row items-center text-gray-400">
+								{difference !== 0 && (
+									<>
+										{difference > 0 && (
+											<>
+												<span className="text-white">/</span>
+												<CiGlobe className="mx-1 inline text-slate-300" />
+											</>
+										)}
+										<span className="ml-1">
+											{difference > 0
+												? `+${difference} HOURS AHEAD`
+												: `${difference} HOURS BEHIND`}
+										</span>
+									</>
+								)}
 							</span>
 						)}
 					</p>
