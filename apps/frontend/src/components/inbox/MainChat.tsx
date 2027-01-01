@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { useParams } from "react-router-dom";
 import { useNavigate } from "react-router-dom";
 import MainChatHeader from "./MainChatHeader";
 import { FiSmile, FiSend } from "react-icons/fi";
@@ -6,7 +7,8 @@ import { useInboxStore } from "../../stores/inbox.store";
 import {
 	getCreateNewRolePlayMutationKey,
 	getGetAllRolePlaysQueryKey,
-	useCreateNewRolePlay
+	useCreateNewRolePlay,
+	useGetRolePlayById
 } from "../../api/generated";
 import { queryClient } from "../../lib/queryClient";
 
@@ -14,9 +16,11 @@ export default function MainChat() {
 	const [showMenu, setShowMenu] = useState(false);
 	const { starterDetails, isComposing, setStarterDetails } = useInboxStore();
 	const [replyMode, setReplyMode] = useState<"OOC" | "IC">("OOC");
-	const chatSelected = isComposing; // TODO - later, need to update this to a conditional that checks whether isComposing is true OR whether a chat is actually selected
+	const { rpChatId } = useParams();
 
 	const [messageContent, setMessageContent] = useState("");
+
+	const isChatSelected = isComposing || !!rpChatId;
 
 	const { mutate: createNewRolePlay } = useCreateNewRolePlay();
 
@@ -24,21 +28,35 @@ export default function MainChat() {
 
 	const navigate = useNavigate();
 
+	const { data } = useGetRolePlayById(rpChatId as string);
+	console.log(data);
+
 	return (
 		<div
 			className="flex-1 flex flex-col min-h-0"
 			onClick={() => setShowMenu(false)}
 		>
-			{chatSelected && starterDetails ? (
+			{isChatSelected ? (
 				<>
-					<MainChatHeader
-						setShowMenu={setShowMenu}
-						showMenu={showMenu}
-						profilePicture={starterDetails.profilePicture}
-						username={starterDetails.username}
-						customStatus={starterDetails.userStatus}
-						hideMenu={isComposing}
-					/>
+					{isComposing && starterDetails ? (
+						<MainChatHeader
+							setShowMenu={setShowMenu}
+							showMenu={showMenu}
+							profilePicture={starterDetails?.profilePicture}
+							username={starterDetails?.username}
+							customStatus={starterDetails?.userStatus}
+							hideMenu={isComposing}
+						/>
+					) : (
+						<MainChatHeader
+							setShowMenu={setShowMenu}
+							showMenu={showMenu}
+							profilePicture={"PLACEHOLDER"}
+							username={"PLACEHOLDER"}
+							customStatus={"PLACEHOLDER"}
+							hideMenu={false}
+						/>
+					)}
 
 					<div className="flex-1 min-h-0 overflow-y-auto">
 						<div className="flex flex-col gap-3 p-3">
@@ -80,7 +98,6 @@ export default function MainChat() {
 								</div>
 							</div>
 						)}
-
 						<form
 							className={`overflow-hidden rounded-xl border transition-colors ${
 								replyMode === "OOC"
@@ -109,7 +126,6 @@ export default function MainChat() {
 								>
 									<FiSmile size={21} />
 								</button>
-
 								<button
 									type="submit"
 									className="flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500 active:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
