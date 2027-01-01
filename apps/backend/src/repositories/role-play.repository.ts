@@ -105,7 +105,7 @@ export class RolePlayRepository {
                 id: true,
                 username: true,
                 profile_picture: true,
-                status: true,
+                activity_status: true,
               },
             },
           },
