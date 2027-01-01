@@ -25,6 +25,7 @@ import type {
 
 import type {
   CreateRolePlayDto,
+  RolePlayChatDetailsDto,
   RolePlayChatDto
 } from '../models';
 
@@ -223,6 +224,100 @@ export function useGetAllRolePlays<TData = Awaited<ReturnType<typeof getAllRoleP
   const queryOptions = getGetAllRolePlaysQueryOptions(options)
 
   const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getAllRolePlays>>, TError> };
+
+  return withQueryKey(query, queryOptions.queryKey);
+}
+
+
+
+
+
+
+export const getGetRolePlayByIdUrl = (rpId: string,) => {
+
+
+
+
+  return `/api/role-play/${rpId}`
+}
+
+export const getRolePlayById = async (rpId: string, options?: Parameters<typeof customInstance>[1]): Promise<RolePlayChatDetailsDto> => {
+
+  return customInstance<RolePlayChatDetailsDto>(getGetRolePlayByIdUrl(rpId),
+  {
+    ...options,
+    method: 'GET'
+
+
+  }
+);}
+
+
+
+
+
+export const getGetRolePlayByIdQueryKey = (rpId: string,) => {
+    const queryKey = [
+    `/api/role-play/${rpId}`
+    ] as const;
+    return queryKey as DataTag<typeof queryKey, Awaited<ReturnType<typeof getRolePlayById>>, ErrorType<unknown>>;
+    }
+
+
+export const getGetRolePlayByIdQueryOptions = <TData = Awaited<ReturnType<typeof getRolePlayById>>, TError = ErrorType<unknown>>(rpId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRolePlayById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+) => {
+
+const {query: queryOptions, request: requestOptions} = options ?? {};
+
+  const queryKey =  queryOptions?.queryKey ?? getGetRolePlayByIdQueryKey(rpId);
+
+
+
+    const queryFn: QueryFunction<Awaited<ReturnType<typeof getRolePlayById>>> = ({ signal }) => getRolePlayById(rpId, { signal, ...requestOptions });
+
+
+
+
+
+   return  { queryKey, queryFn, enabled: rpId !== null && rpId !== undefined, ...queryOptions} as UseQueryOptions<Awaited<ReturnType<typeof getRolePlayById>>, TError, TData> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRolePlayById>>, TError> }
+}
+
+export type GetRolePlayByIdQueryResult = NonNullable<Awaited<ReturnType<typeof getRolePlayById>>>
+export type GetRolePlayByIdQueryError = ErrorType<unknown>
+
+
+export function useGetRolePlayById<TData = Awaited<ReturnType<typeof getRolePlayById>>, TError = ErrorType<unknown>>(
+ rpId: string, options: { query:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRolePlayById>>, TError, TData>> & Pick<
+        DefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getRolePlayById>>,
+          TError,
+          Awaited<ReturnType<typeof getRolePlayById>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  DefinedUseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRolePlayById>>, TError> }
+export function useGetRolePlayById<TData = Awaited<ReturnType<typeof getRolePlayById>>, TError = ErrorType<unknown>>(
+ rpId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRolePlayById>>, TError, TData>> & Pick<
+        UndefinedInitialDataOptions<
+          Awaited<ReturnType<typeof getRolePlayById>>,
+          TError,
+          Awaited<ReturnType<typeof getRolePlayById>>
+        > , 'initialData'
+      >, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRolePlayById>>, TError> }
+export function useGetRolePlayById<TData = Awaited<ReturnType<typeof getRolePlayById>>, TError = ErrorType<unknown>>(
+ rpId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRolePlayById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+  ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRolePlayById>>, TError> }
+export function useGetRolePlayById<TData = Awaited<ReturnType<typeof getRolePlayById>>, TError = ErrorType<unknown>>(
+ rpId: string, options?: { query?:Partial<UseQueryOptions<Awaited<ReturnType<typeof getRolePlayById>>, TError, TData>>, request?: SecondParameter<typeof customInstance>}
+ , queryClient?: QueryClient
+ ):  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRolePlayById>>, TError> } {
+
+  const queryOptions = getGetRolePlayByIdQueryOptions(rpId,options)
+
+  const query = useQuery(queryOptions, queryClient) as  UseQueryResult<TData, TError> & { queryKey: DataTag<QueryKey, Awaited<ReturnType<typeof getRolePlayById>>, TError> };
 
   return withQueryKey(query, queryOptions.queryKey);
 }

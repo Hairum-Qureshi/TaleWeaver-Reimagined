@@ -4,17 +4,20 @@
  * Backend API Documentation
  * OpenAPI spec version: 1.0
  */
+import type { RolePlayMessageDto } from './rolePlayMessageDto';
 import type { RolePlayParticipantWithUserDto } from './rolePlayParticipantWithUserDto';
 
 export interface RolePlayChatDto {
   id: string;
   /** @nullable */
-  latest_message: string | null;
+  latest_message_id: string | null;
   starter_id: string;
   initiator_id: string;
   created_at: string;
   updated_at: string;
   /** @nullable */
   ended_at: string | null;
+  /** @nullable */
+  latest_message: RolePlayMessageDto | null;
   participants: RolePlayParticipantWithUserDto[];
 }
