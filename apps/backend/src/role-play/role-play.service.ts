@@ -129,4 +129,8 @@ export class RolePlayService {
   async getAllRolePlays(currUserId: string) {
     return this.rolePlayRepository.getAllCurrentUserRolePlays(currUserId);
   }
+
+  async getRolePlayById(rpId: string) {
+    return this.rolePlayRepository.getRolePlayById(rpId);
+  }
 }
