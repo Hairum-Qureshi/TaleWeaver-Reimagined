@@ -26,7 +26,7 @@ export default function MainChatHeader({
 			/>
 			<div className="flex flex-col">
 				<h1 className="text-base font-bold font-doppio">@{username}</h1>
-				<p className="text-sm text-slate-400 font-doppio">
+				<p className="text-sm text-slate-400 font-doppio [font-variant-ligatures:none]">
 					{customStatus ?? "No status"}
 				</p>
 			</div>
