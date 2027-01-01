@@ -78,34 +78,50 @@ export class RolePlayRepository {
       .where(eq(chatsTable.id, chatId));
   }
 
-  //   async updateStarter(id: string, updateData: Partial<Starter>): Promise<SafeStarter> {
-  //     // eslint-disable-next-line @typescript-eslint/no-unused-vars
-  //     const { password, ...nonPasswordColumns } = getTableColumns(usersTable);
-
-  //     const [user] = await this.db
-  //       .update(usersTable)
-  //       .set({
-  //         username: updateData.username,
-  //         first_name: updateData.firstName,
-  //         last_name: updateData.lastName,
-  //         email: updateData.email,
-  //         activity_status: updateData.activity_status,
-  //         provider: updateData.provider,
-  //         followers_count: updateData.followers_count,
-  //         following_count: updateData.following_count,
-  //         biography: updateData.biography,
-  //         timezone: updateData.timezone,
-  //         age: updateData.age,
-  //         provider_id: updateData.provider_id,
-  //         activity_status_text: updateData.activity_status_text,
-  //         gender: updateData.gender,
-  //         profile_picture: updateData.profilePicture,
-  //         updatedAt: new Date(),
-  //       })
-  //       .where(eq(usersTable.id, id))
-  //       .returning(nonPasswordColumns);
-
-  //     await this.invalidateUserCaches(id);
-  //     return user;
-  //   }
+  async getRolePlayById(rpId: string) {
+    return await this.db.query.chatsTable.findFirst({
+      columns: {
+        latest_message_id: false,
+        starter_id: false,
+        initiator_id: false,
+      },
+      where: eq(chatsTable.id, rpId),
+      with: {
+        starter: {
+          with: {
+            owner: {
+              columns: {
+                id: true,
+                username: true,
+                profile_picture: true,
+              },
+            },
+          },
+        },
+        participants: {
+          with: {
+            user: {
+              columns: {
+                id: true,
+                username: true,
+                profile_picture: true,
+                status: true,
+              },
+            },
+          },
+        },
+        messages: {
+          with: {
+            sender: {
+              columns: {
+                id: true,
+                username: true,
+                profile_picture: true,
+              },
+            },
+          },
+        },
+      },
+    });
+  }
 }
