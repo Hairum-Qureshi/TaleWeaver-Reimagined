@@ -3,12 +3,14 @@ import { useGetAllRolePlays } from "../../api/generated";
 import RolePlayCard from "./RolePlayCard";
 import { Link } from "react-router-dom";
 import useSocketStore from "../../stores/socket.store";
+import { useInboxStore } from "../../stores/inbox.store";
 
 export default function SidePanel() {
 	const { data: rolePlays, isPending: roleplaysIsPending } =
 		useGetAllRolePlays();
 
 	const connectedUsers = useSocketStore(state => state.connectedUsers);
+	const { setIsComposing } = useInboxStore();
 
 	return (
 		<div
@@ -44,7 +46,11 @@ export default function SidePanel() {
 					if (!partner) return null;
 
 					return (
-						<Link to={`/inbox/${chat.id}/rp`} draggable={false}>
+						<Link
+							to={`/inbox/${chat.id}/rp`}
+							draggable={false}
+							onClick={() => setIsComposing(false)}
+						>
 							<RolePlayCard
 								key={chat.id}
 								profilePicture={partner.user.profile_picture}
