@@ -63,6 +63,12 @@ export class RolePlayStarterDto extends OmitType(CreateStarterResponseDto, [
   owner!: RolePlayUserDto;
 }
 
+export class RolePlayChatMessageSenderDto extends RolePlayUserDto {
+  @ApiProperty({ type: String })
+  @IsString()
+  timezone!: string;
+}
+
 export class RolePlayChatMessageDto extends RolePlayMessageDto {
   @ApiProperty({ type: String })
   @IsNumberString()
@@ -81,11 +87,11 @@ export class RolePlayChatMessageDto extends RolePlayMessageDto {
   @IsNumberString()
   reply_to_msg_id!: string | null;
 
-  @ApiProperty({ type: () => RolePlayUserDto })
+  @ApiProperty({ type: () => RolePlayChatMessageSenderDto })
   @IsDefined()
   @ValidateNested()
-  @Type(() => RolePlayUserDto)
-  sender!: RolePlayUserDto;
+  @Type(() => RolePlayChatMessageSenderDto)
+  sender!: RolePlayChatMessageSenderDto;
 }
 
 export class RolePlayChatDetailsDto {

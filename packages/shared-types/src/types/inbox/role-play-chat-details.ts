@@ -25,12 +25,16 @@ type RolePlayStarter = {
 	owner: RolePlayUser;
 };
 
+type RolePlayChatMessageSender = RolePlayUser & {
+	timezone: string;
+};
+
 type RolePlayChatMessage = RolePlayMessage & {
 	chat_id: string;
 	sender_id: string;
 	is_pinned: boolean;
 	reply_to_msg_id: string | null;
-	sender: RolePlayUser;
+	sender: RolePlayChatMessageSender;
 };
 
 type RolePlayChatDetails = {
@@ -45,6 +49,7 @@ type RolePlayChatDetails = {
 
 export type {
 	RolePlayStarter,
+	RolePlayChatMessageSender,
 	RolePlayChatMessage,
 	RolePlayParticipantUser,
 	RolePlayDetailsParticipant,
