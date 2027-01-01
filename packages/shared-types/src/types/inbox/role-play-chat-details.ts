@@ -1,8 +1,17 @@
 import type {
 	RolePlayMessage,
-	RolePlayParticipantWithUser,
+	RolePlayParticipant,
 	RolePlayUser,
 } from "./role-play.js";
+import type { UserPayload } from "../user.js";
+
+type RolePlayParticipantUser = RolePlayUser & {
+	activity_status: UserPayload["activity_status"];
+};
+
+type RolePlayDetailsParticipant = RolePlayParticipant & {
+	user: RolePlayParticipantUser;
+};
 
 type RolePlayStarter = {
 	id: string;
@@ -30,12 +39,14 @@ type RolePlayChatDetails = {
 	updated_at: string;
 	ended_at: string | null;
 	starter: RolePlayStarter | null;
-	participants: RolePlayParticipantWithUser[];
+	participants: RolePlayDetailsParticipant[];
 	messages: RolePlayChatMessage[];
 };
 
 export type {
 	RolePlayStarter,
 	RolePlayChatMessage,
+	RolePlayParticipantUser,
+	RolePlayDetailsParticipant,
 	RolePlayChatDetails,
 };

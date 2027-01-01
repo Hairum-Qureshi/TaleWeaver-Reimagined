@@ -6,6 +6,7 @@ import {
   IsBoolean,
   IsDateString,
   IsDefined,
+  IsIn,
   IsNumberString,
   IsOptional,
   IsString,
@@ -13,10 +14,25 @@ import {
 } from 'class-validator';
 import {
   RolePlayMessageDto,
-  RolePlayParticipantWithUserDto,
+  RolePlayParticipantDto,
   RolePlayUserDto,
 } from './all-role-play-chats.response.dto';
 import { CreateStarterResponseDto } from './create-starter-response.dto';
+import { activityStatusEnum } from '../../schema';
+
+export class RolePlayParticipantUserDto extends RolePlayUserDto {
+  @ApiProperty({ enum: activityStatusEnum.enumValues })
+  @IsIn(activityStatusEnum.enumValues)
+  activity_status!: (typeof activityStatusEnum.enumValues)[number];
+}
+
+export class RolePlayDetailsParticipantDto extends RolePlayParticipantDto {
+  @ApiProperty({ type: () => RolePlayParticipantUserDto })
+  @IsDefined()
+  @ValidateNested()
+  @Type(() => RolePlayParticipantUserDto)
+  user!: RolePlayParticipantUserDto;
+}
 
 // `content` is omitted to drop the input-only length rules and markdown sanitizer
 export class RolePlayStarterDto extends OmitType(CreateStarterResponseDto, [
@@ -97,11 +113,11 @@ export class RolePlayChatDetailsDto {
   @Type(() => RolePlayStarterDto)
   starter!: RolePlayStarterDto | null;
 
-  @ApiProperty({ type: () => [RolePlayParticipantWithUserDto] })
+  @ApiProperty({ type: () => [RolePlayDetailsParticipantDto] })
   @IsArray()
   @ValidateNested({ each: true })
-  @Type(() => RolePlayParticipantWithUserDto)
-  participants!: RolePlayParticipantWithUserDto[];
+  @Type(() => RolePlayDetailsParticipantDto)
+  participants!: RolePlayDetailsParticipantDto[];
 
   @ApiProperty({ type: () => [RolePlayChatMessageDto] })
   @IsArray()
