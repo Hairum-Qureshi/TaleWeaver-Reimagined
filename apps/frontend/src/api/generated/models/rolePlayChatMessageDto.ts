@@ -5,7 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { RolePlayChatMessageDtoForm } from './rolePlayChatMessageDtoForm';
-import type { RolePlayUserDto } from './rolePlayUserDto';
+import type { RolePlayChatMessageSenderDto } from './rolePlayChatMessageSenderDto';
 
 export interface RolePlayChatMessageDto {
   id: string;
@@ -18,5 +18,5 @@ export interface RolePlayChatMessageDto {
   is_pinned: boolean;
   /** @nullable */
   reply_to_msg_id: string | null;
-  sender: RolePlayUserDto;
+  sender: RolePlayChatMessageSenderDto;
 }

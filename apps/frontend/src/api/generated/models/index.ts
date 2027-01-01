@@ -12,6 +12,7 @@ export * from './rolePlayChatDetailsDto';
 export * from './rolePlayChatDto';
 export * from './rolePlayChatMessageDto';
 export * from './rolePlayChatMessageDtoForm';
+export * from './rolePlayChatMessageSenderDto';
 export * from './rolePlayDetailsParticipantDto';
 export * from './rolePlayMessageDto';
 export * from './rolePlayMessageDtoForm';
