@@ -5,7 +5,7 @@
  * OpenAPI spec version: 1.0
  */
 import type { RolePlayChatMessageDto } from './rolePlayChatMessageDto';
-import type { RolePlayParticipantWithUserDto } from './rolePlayParticipantWithUserDto';
+import type { RolePlayDetailsParticipantDto } from './rolePlayDetailsParticipantDto';
 import type { RolePlayStarterDto } from './rolePlayStarterDto';
 
 export interface RolePlayChatDetailsDto {
@@ -16,6 +16,6 @@ export interface RolePlayChatDetailsDto {
   ended_at: string | null;
   /** @nullable */
   starter: RolePlayStarterDto | null;
-  participants: RolePlayParticipantWithUserDto[];
+  participants: RolePlayDetailsParticipantDto[];
   messages: RolePlayChatMessageDto[];
 }
