@@ -5,9 +5,12 @@
  * OpenAPI spec version: 1.0
  */
 
+export * from './createMessageDto';
 export * from './createRolePlayDto';
 export * from './createStarterDto';
 export * from './createStarterResponseDto';
+export * from './messageResponseDto';
+export * from './messageResponseDtoForm';
 export * from './rolePlayChatDetailsDto';
 export * from './rolePlayChatDto';
 export * from './rolePlayChatMessageDto';
