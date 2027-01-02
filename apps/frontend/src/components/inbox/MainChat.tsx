@@ -25,6 +25,7 @@ export default function MainChat() {
 
 	// TODO - need to show dynamic activity status on the chat header based on the user's activity
 	// TODO - for an actual role-play and not a composing one, show the partner's starter in chat too
+	// TODO - add emoji picker for composing messages
 
 	const { data } = useGetRolePlayById(rpChatId as string);
 

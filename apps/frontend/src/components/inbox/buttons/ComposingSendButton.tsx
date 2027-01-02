@@ -1,23 +1,23 @@
-import { useInboxStore } from "../../stores/inbox.store";
-import { useCreateNewRolePlay } from "../../api/generated";
-import { queryClient } from "../../lib/queryClient";
-import {
-	getCreateNewRolePlayMutationKey,
-	getGetAllRolePlaysQueryKey
-} from "../../api/generated";
 import { useNavigate } from "react-router-dom";
 import { FiSend } from "react-icons/fi";
+import { useInboxStore } from "../../../stores/inbox.store";
+import {
+	getGetAllRolePlaysQueryKey,
+	getCreateNewRolePlayMutationKey,
+	useCreateNewRolePlay
+} from "../../../api/generated";
+import { queryClient } from "../../../lib/queryClient";
 
 export default function ComposingSendButton({
 	messageContent,
 	setMessageContent,
 	replyMode,
-    starterDetails
+	starterDetails
 }: {
 	messageContent: string;
 	setMessageContent: (content: string) => void;
 	replyMode: "OOC" | "IC";
-    starterDetails: { starterId: string } | null;
+	starterDetails: { starterId: string } | null;
 }) {
 	const { setStarterDetails } = useInboxStore();
 	const { mutate: createNewRolePlay } = useCreateNewRolePlay();

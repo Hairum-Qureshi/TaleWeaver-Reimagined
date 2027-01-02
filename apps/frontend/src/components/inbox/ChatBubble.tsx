@@ -30,6 +30,7 @@ export default function ChatBubble({
 	// * Changing message to OOC/IC
 
 	// TODO - handle UI for showing a pinned message
+    // TODO - add logic for displaying a message bubble with a response
 
 	const currUserTimezoneOffset = getTimezoneOffset(
 		Intl.DateTimeFormat().resolvedOptions().timeZone
