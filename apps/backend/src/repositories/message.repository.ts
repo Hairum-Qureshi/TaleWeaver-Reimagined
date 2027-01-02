@@ -16,12 +16,16 @@ export class MessageRepository {
     senderId,
     content,
     form,
+    isPinned,
+    replyToMessageId,
   }: {
     id: string;
     chatId: string;
     senderId: string;
     content: string;
     form: 'OOC' | 'IC';
+    isPinned?: boolean;
+    replyToMessageId?: string;
   }) {
     const [message] = await this.db
       .insert(messagesTable)
@@ -31,6 +35,8 @@ export class MessageRepository {
         sender_id: senderId,
         content,
         form,
+        is_pinned: isPinned ?? false,
+        reply_to_msg_id: replyToMessageId ?? null,
       })
       .returning({ id: messagesTable.id });
 
