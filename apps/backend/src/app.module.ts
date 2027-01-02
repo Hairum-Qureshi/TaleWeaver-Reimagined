@@ -14,6 +14,7 @@ import { ClsModule } from 'nestjs-cls';
 import { ClsPluginTransactional } from '@nestjs-cls/transactional';
 import { TransactionalAdapterDrizzleOrm } from '@nestjs-cls/transactional-adapter-drizzle-orm';
 import { PostgresDatabaseModule } from './providers/postgres-db';
+import { MessagesModule } from './messages/messages.module';
 
 @Module({
   imports: [
@@ -43,6 +44,7 @@ import { PostgresDatabaseModule } from './providers/postgres-db';
         }),
       ],
     }),
+    MessagesModule,
   ],
   controllers: [AppController],
   providers: [AppService],
