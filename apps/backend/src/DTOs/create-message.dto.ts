@@ -15,7 +15,6 @@ export class CreateMessageDto {
   @MinLength(100)
   content!: string;
 
-  @IsString()
   @IsEnum(['IC', 'OOC'])
   form!: string;
 
