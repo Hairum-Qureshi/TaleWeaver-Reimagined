@@ -1,6 +1,7 @@
 import { Injectable } from '@nestjs/common';
 import { MessageRepository } from 'src/repositories/message.repository';
 import { NotificationRepository } from 'src/repositories/notification.repository';
+import { RolePlayRepository } from 'src/repositories/role-play.repository';
 import { NotificationsGateway } from 'src/gateways/notifications/notifications.gateway';
 import { CreateMessageDto } from 'src/DTOs/create-message.dto';
 import { generateSnowflakeId } from 'src/utils/snowflake.util';
@@ -9,6 +10,7 @@ import { generateSnowflakeId } from 'src/utils/snowflake.util';
 export class MessagesService {
   constructor(
     private readonly messageRepository: MessageRepository,
+    private readonly rolePlayRepository: RolePlayRepository,
     private readonly notificationRepository: NotificationRepository,
     private readonly notificationsGateway: NotificationsGateway,
   ) {}
@@ -19,7 +21,7 @@ export class MessagesService {
     userId: string,
   ) {
     const messageId = generateSnowflakeId();
-    await this.messageRepository.createMessage({
+    const message = await this.messageRepository.createMessage({
       id: messageId,
       chatId: rpId,
       senderId: userId,
@@ -28,5 +30,12 @@ export class MessagesService {
       isPinned: createMessageDto.isPinned,
       replyToMessageId: createMessageDto.replyToMessageId,
     });
+
+    await this.rolePlayRepository.updateLatestMessage(
+      rpId,
+      messageId as string,
+    );
+
+    return message;
   }
 }
