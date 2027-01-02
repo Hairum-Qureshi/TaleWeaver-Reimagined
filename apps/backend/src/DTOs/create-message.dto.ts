@@ -16,7 +16,7 @@ export class CreateMessageDto {
   content!: string;
 
   @IsEnum(['IC', 'OOC'])
-  form!: string;
+  form!: 'IC' | 'OOC';
 
   @IsBoolean()
   @IsOptional()
