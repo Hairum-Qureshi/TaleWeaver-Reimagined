@@ -27,7 +27,7 @@ export class MessageRepository {
     isPinned?: boolean;
     replyToMessageId?: string;
   }) {
-    const [message] = await this.db
+    const message = await this.db
       .insert(messagesTable)
       .values({
         id,
@@ -38,8 +38,8 @@ export class MessageRepository {
         is_pinned: isPinned ?? false,
         reply_to_msg_id: replyToMessageId ?? null,
       })
-      .returning({ id: messagesTable.id });
+      .returning();
 
-    return message.id;
+    return message[0];
   }
 }
