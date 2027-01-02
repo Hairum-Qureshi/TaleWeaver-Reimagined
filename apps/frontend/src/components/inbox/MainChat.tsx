@@ -1,23 +1,21 @@
 import { useState } from "react";
+import { useGetRolePlayById } from "../../api/generated";
+import FormsRadioButtons from "./buttons/FormsRadioButtons";
 import { useParams } from "react-router-dom";
-import { useNavigate } from "react-router-dom";
 import MainChatHeader from "./MainChatHeader";
-import { FiSmile, FiSend } from "react-icons/fi";
+import { FiSmile } from "react-icons/fi";
 import { useInboxStore } from "../../stores/inbox.store";
-import {
-	getCreateNewRolePlayMutationKey,
-	getGetAllRolePlaysQueryKey,
-	useCreateNewRolePlay,
-	useGetRolePlayById
-} from "../../api/generated";
-import { queryClient } from "../../lib/queryClient";
 import { useCurrentUser } from "../../hooks/useCurrentUser";
 import ChatBubble from "./ChatBubble";
+import type { RolePlayChatMessage } from "@repo/shared-types";
+import ComposingSendButton from "./buttons/ComposingSendButton";
+import MessageSendButton from "./buttons/MessageSendButton";
 
 export default function MainChat() {
 	const [showMenu, setShowMenu] = useState(false);
-	const { starterDetails, isComposing, setStarterDetails } = useInboxStore();
+	const { starterDetails, isComposing } = useInboxStore();
 	const [replyMode, setReplyMode] = useState<"OOC" | "IC">("OOC");
+
 	const { rpChatId } = useParams();
 	const { data: user } = useCurrentUser();
 
@@ -25,11 +23,8 @@ export default function MainChat() {
 
 	const isChatSelected = isComposing || !!rpChatId;
 
-	const { mutate: createNewRolePlay } = useCreateNewRolePlay();
-
 	// TODO - need to show dynamic activity status on the chat header based on the user's activity
-
-	const navigate = useNavigate();
+	// TODO - for an actual role-play and not a composing one, show the partner's starter in chat too
 
 	const { data } = useGetRolePlayById(rpChatId as string);
 
@@ -68,7 +63,7 @@ export default function MainChat() {
 					<div className="flex-1 min-h-0 overflow-y-auto">
 						<div className="flex flex-col gap-3 p-3">
 							{data?.messages?.length
-								? data.messages.map(message => (
+								? data.messages.map((message: RolePlayChatMessage) => (
 										<ChatBubble
 											key={message.id}
 											isOOC={message.form === "OOC"}
@@ -85,43 +80,16 @@ export default function MainChat() {
 										/>
 									))
 								: null}
-							{/* <ChatBubble isOOC={true} you={true} />
-					<ChatBubble isOOC={false} you={true} />
-					<ChatBubble isOOC={true} />
-					<ChatBubble isOOC={false} you={true} /> */}
 						</div>
 					</div>
 					<div
 						className={`${isComposing ? "px-3 pb-4" : "p-3"} w-full shrink-0 border-t border-slate-700 bg-slate-900`}
 					>
 						{isComposing && (
-							<div className="w-full my-4">
-								<div className="flex flex-col gap-2">
-									<label className="flex cursor-pointer items-center gap-3 rounded-lg border border-zinc-700 bg-zinc-800/50 px-4 py-3 text-sm text-zinc-300 transition-colors hover:bg-zinc-800 has-checked:border-blue-500 has-checked:bg-blue-500/10 has-checked:text-blue-200 font-doppio">
-										<input
-											type="radio"
-											name="replyMode"
-											value="OOC"
-											className="h-4 w-4 accent-blue-500"
-											checked={replyMode === "OOC"}
-											onChange={() => setReplyMode("OOC")}
-										/>
-										<span>Reply in OOC (out of character)</span>
-									</label>
-
-									<label className="flex cursor-pointer items-center gap-3 rounded-lg border border-zinc-700 bg-zinc-800/50 px-4 py-3 text-sm text-zinc-300 transition-colors hover:bg-zinc-800 has-checked:border-indigo-500 has-checked:bg-indigo-500/10 has-checked:text-indigo-100 font-doppio">
-										<input
-											type="radio"
-											name="replyMode"
-											value="IC"
-											className="h-4 w-4 accent-indigo-500"
-											checked={replyMode === "IC"}
-											onChange={() => setReplyMode("IC")}
-										/>
-										<span>Continue the story (IC) (in character)</span>
-									</label>
-								</div>
-							</div>
+							<FormsRadioButtons
+								setReplyMode={setReplyMode}
+								replyMode={replyMode}
+							/>
 						)}
 						<form
 							className={`overflow-hidden rounded-xl border transition-colors ${
@@ -151,58 +119,16 @@ export default function MainChat() {
 								>
 									<FiSmile size={21} />
 								</button>
-								<button
-									type="submit"
-									className="flex cursor-pointer items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-indigo-500 active:bg-indigo-700 disabled:cursor-not-allowed disabled:opacity-50"
-									onClick={e => {
-										e.preventDefault();
-										if (!starterDetails?.starterId) return;
-										if (!messageContent) {
-											alert("Message content cannot be empty.");
-											return;
-										}
-										if (messageContent.length > 1000) {
-											alert("Message content cannot exceed 1000 characters.");
-											return;
-										}
-										if (messageContent.length < 10) {
-											alert("Message content must be at least 10 characters.");
-											return;
-										}
-
-										createNewRolePlay(
-											{
-												data: {
-													starterId: starterDetails.starterId,
-													messageContent,
-													messageForm: replyMode
-												}
-											},
-											{
-												onSuccess: async rpLink => {
-													console.log(rpLink);
-													navigate(`/inbox/${rpLink}/rp`);
-													setMessageContent("");
-													setStarterDetails(null);
-													await Promise.all([
-														queryClient.invalidateQueries({
-															queryKey: getGetAllRolePlaysQueryKey()
-														}),
-														queryClient.invalidateQueries({
-															queryKey: getCreateNewRolePlayMutationKey()
-														})
-													]);
-												},
-												onError: error => {
-													console.error(error);
-												}
-											}
-										);
-									}}
-								>
-									Send
-									<FiSend size={16} />
-								</button>
+								{isComposing ? (
+									<ComposingSendButton
+										messageContent={messageContent}
+										setMessageContent={setMessageContent}
+										replyMode={replyMode}
+										starterDetails={starterDetails}
+									/>
+								) : (
+									<MessageSendButton />
+								)}
 							</div>
 						</form>
 					</div>
