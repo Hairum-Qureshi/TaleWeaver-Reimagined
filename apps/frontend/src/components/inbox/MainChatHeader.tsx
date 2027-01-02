@@ -1,6 +1,7 @@
 import { FaBell } from "react-icons/fa";
 import { GoKebabHorizontal } from "react-icons/go";
 import MenuDropdown from "./MenuDropdown";
+import { getTimezoneOffset } from "../../lib/timezone-offset-finder";
 
 export default function MainChatHeader({
 	setShowMenu,
@@ -8,7 +9,8 @@ export default function MainChatHeader({
 	profilePicture,
 	username,
 	customStatus,
-	hideMenu
+	hideMenu,
+	partnerTimezone
 }: {
 	setShowMenu: (show: boolean) => void;
 	showMenu: boolean;
@@ -16,7 +18,16 @@ export default function MainChatHeader({
 	username: string;
 	customStatus: string | null;
 	hideMenu: boolean;
+	partnerTimezone: string | null;
 }) {
+	if (!partnerTimezone) return null;
+
+	const currUserTimezoneOffset = getTimezoneOffset(
+		Intl.DateTimeFormat().resolvedOptions().timeZone
+	);
+	const timezoneOffset = getTimezoneOffset(partnerTimezone);
+	const difference = timezoneOffset - currUserTimezoneOffset;
+
 	return (
 		<div className="w-full h-14 shrink-0 px-3 border-b border-t border-slate-700 bg-slate-900 flex items-center gap-2">
 			<img
@@ -51,7 +62,7 @@ export default function MainChatHeader({
 					</p>
 					<p className="text-xs text-slate-400">Their timezone is GMT+2</p> */}
 					</div>
-					{showMenu && <MenuDropdown />}
+					{showMenu && <MenuDropdown timezoneDiff={difference} />}
 				</>
 			)}
 		</div>

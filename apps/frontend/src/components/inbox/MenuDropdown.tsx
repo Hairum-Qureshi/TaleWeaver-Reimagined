@@ -8,13 +8,30 @@ import { FaRegUserCircle, FaImage, FaTrash, FaFlag } from "react-icons/fa";
 import { LuMessageSquareText } from "react-icons/lu";
 import { MdOutlineBlock, MdLogout } from "react-icons/md";
 
-export default function MenuDropdown() {
+export default function MenuDropdown({
+	timezoneDiff
+}: {
+	timezoneDiff: number;
+}) {
 	return (
 		<div className="absolute top-13 right-3 w-1/6 rounded-lg border border-slate-700 bg-slate-900 p-2 font-doppio shadow-xl">
 			<div className="my-2 flex flex-row justify-center">
 				<span className="flex items-center space-x-2 text-slate-300">
 					<FaRegClock size={17} />
-					<p className="text-sm">They are 5 hours ahead of you</p>
+					{timezoneDiff === 0 ? (
+						<p className="text-sm">Same timezone as you</p>
+					) : (
+						timezoneDiff !== 0 && (
+							<>
+								{timezoneDiff > 0
+									? `+${timezoneDiff} hours ahead of you`
+									: `${Math.abs(timezoneDiff)} hours behind you`}
+							</>
+						)
+						// <p className="text-sm">
+						// 	They are {timezoneDiff} hours ahead of you
+						// </p>
+					)}
 				</span>
 			</div>
 

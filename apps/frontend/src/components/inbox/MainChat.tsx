@@ -11,12 +11,15 @@ import {
 	useGetRolePlayById
 } from "../../api/generated";
 import { queryClient } from "../../lib/queryClient";
+import { useCurrentUser } from "../../hooks/useCurrentUser";
+import ChatBubble from "./ChatBubble";
 
 export default function MainChat() {
 	const [showMenu, setShowMenu] = useState(false);
 	const { starterDetails, isComposing, setStarterDetails } = useInboxStore();
 	const [replyMode, setReplyMode] = useState<"OOC" | "IC">("OOC");
 	const { rpChatId } = useParams();
+	const { data: user } = useCurrentUser();
 
 	const [messageContent, setMessageContent] = useState("");
 
@@ -29,7 +32,10 @@ export default function MainChat() {
 	const navigate = useNavigate();
 
 	const { data } = useGetRolePlayById(rpChatId as string);
-	console.log(data);
+
+	const partner = data?.participants?.filter(p => p.user.id !== user?.id)[0]
+		?.user;
+	console.log(data?.starter?.owner?.timezone);
 
 	return (
 		<div
@@ -46,20 +52,39 @@ export default function MainChat() {
 							username={starterDetails?.username}
 							customStatus={starterDetails?.userStatus}
 							hideMenu={isComposing}
+							partnerTimezone={null}
 						/>
 					) : (
 						<MainChatHeader
 							setShowMenu={setShowMenu}
 							showMenu={showMenu}
-							profilePicture={"PLACEHOLDER"}
-							username={"PLACEHOLDER"}
-							customStatus={"PLACEHOLDER"}
+							profilePicture={partner?.profile_picture as string}
+							username={partner?.username as string}
+							customStatus={partner?.activity_status as string}
 							hideMenu={false}
+							partnerTimezone={data?.starter?.owner?.timezone as string}
 						/>
 					)}
-
 					<div className="flex-1 min-h-0 overflow-y-auto">
 						<div className="flex flex-col gap-3 p-3">
+							{data?.messages?.length
+								? data.messages.map(message => (
+										<ChatBubble
+											key={message.id}
+											isOOC={message.form === "OOC"}
+											you={message.sender_id === user?.id}
+											content={message.content}
+											senderPfp={message.sender.profile_picture}
+											sentAt={message.created_at}
+											messageIsPinned={message.is_pinned}
+											isLastMessage={
+												data?.messages?.[data.messages.length - 1]?.id ===
+												message.id
+											}
+											partnerTimezone={message.sender?.timezone}
+										/>
+									))
+								: null}
 							{/* <ChatBubble isOOC={true} you={true} />
 					<ChatBubble isOOC={false} you={true} />
 					<ChatBubble isOOC={true} />
