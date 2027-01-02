@@ -55,15 +55,18 @@ export class RolePlayService {
       const rpChatId = exists.id as string;
       const ownerId = starter.owner_id;
 
-      const messageId = (await this.messageRepository.createMessage({
+      const message = await this.messageRepository.createMessage({
         id: generateSnowflakeId(),
         chatId: rpChatId,
         senderId: currUserId,
         content: messageContent,
         form: messageForm,
-      })) as string;
+      });
 
-      await this.rolePlayRepository.updateLatestMessage(rpChatId, messageId);
+      await this.rolePlayRepository.updateLatestMessage(
+        rpChatId,
+        message.id as string,
+      );
 
       await this.notificationRepository.createNotification({
         id: generateSnowflakeId(),
@@ -87,15 +90,18 @@ export class RolePlayService {
       starterId,
     });
 
-    const messageId = (await this.messageRepository.createMessage({
+    const message = await this.messageRepository.createMessage({
       id: generateSnowflakeId(),
       chatId: rpChatId,
       senderId: currUserId,
       content: messageContent,
       form: messageForm,
-    })) as string;
+    });
 
-    await this.rolePlayRepository.updateLatestMessage(rpChatId, messageId);
+    await this.rolePlayRepository.updateLatestMessage(
+      rpChatId,
+      message.id as string,
+    );
 
     const ownerId = starter.owner_id;
 
