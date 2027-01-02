@@ -94,6 +94,7 @@ export class RolePlayRepository {
                 id: true,
                 username: true,
                 profile_picture: true,
+                timezone: true,
               },
             },
           },
