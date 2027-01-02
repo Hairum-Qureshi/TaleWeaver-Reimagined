@@ -7,6 +7,8 @@ import {
 import { FaRegUserCircle, FaImage, FaTrash, FaFlag } from "react-icons/fa";
 import { LuMessageSquareText } from "react-icons/lu";
 import { MdOutlineBlock, MdLogout } from "react-icons/md";
+import { Link } from "react-router-dom";
+import { IoMdInformationCircleOutline } from "react-icons/io";
 
 export default function MenuDropdown({
 	timezoneDiff
@@ -95,6 +97,18 @@ export default function MenuDropdown({
 					<MdLogout size={20} />
 					<span className="text-base">Leave Chat</span>
 				</button>
+			</div>
+
+			<hr className="my-4 border-slate-700" />
+
+			<div className="text-sm text-slate-300 text-center">
+				<p className="mb-2 flex items-center justify-center">
+					<IoMdInformationCircleOutline className="inline mr-1 text-lg" />
+					For information, read the
+					<Link to="/guide" className="text-sky-400 underline ml-1">
+						guide
+					</Link>
+				</p>
 			</div>
 		</div>
 	);
