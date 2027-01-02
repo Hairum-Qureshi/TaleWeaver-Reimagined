@@ -12,7 +12,7 @@ export class CreateMessageDto {
   @IsString()
   @SanitizeMarkdown()
   @MaxLength(2000)
-  @MinLength(100)
+  @MinLength(10)
   content!: string;
 
   @IsEnum(['IC', 'OOC'])
