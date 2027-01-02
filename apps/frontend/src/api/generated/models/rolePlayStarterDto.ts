@@ -4,7 +4,7 @@
  * Backend API Documentation
  * OpenAPI spec version: 1.0
  */
-import type { RolePlayUserDto } from './rolePlayUserDto';
+import type { RolePlayStarterOwnerDto } from './rolePlayStarterOwnerDto';
 
 export interface RolePlayStarterDto {
   /** User ID */
@@ -22,5 +22,5 @@ export interface RolePlayStarterDto {
   character_id: string | null;
   /** @nullable */
   tags: string[] | null;
-  owner: RolePlayUserDto;
+  owner: RolePlayStarterOwnerDto;
 }

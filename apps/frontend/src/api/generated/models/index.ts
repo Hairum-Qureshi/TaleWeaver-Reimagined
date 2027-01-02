@@ -20,6 +20,7 @@ export * from './rolePlayParticipantUserDto';
 export * from './rolePlayParticipantUserDtoActivityStatus';
 export * from './rolePlayParticipantWithUserDto';
 export * from './rolePlayStarterDto';
+export * from './rolePlayStarterOwnerDto';
 export * from './rolePlayUserDto';
 export * from './starterOwnerDto';
 export * from './starterWithOwnerResponseDto';
