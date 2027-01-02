@@ -34,6 +34,12 @@ export class RolePlayDetailsParticipantDto extends RolePlayParticipantDto {
   user!: RolePlayParticipantUserDto;
 }
 
+export class RolePlayStarterOwnerDto extends RolePlayUserDto {
+  @ApiProperty({ type: String })
+  @IsString()
+  timezone!: string;
+}
+
 // `content` is omitted to drop the input-only length rules and markdown sanitizer
 export class RolePlayStarterDto extends OmitType(CreateStarterResponseDto, [
   'content',
@@ -56,11 +62,11 @@ export class RolePlayStarterDto extends OmitType(CreateStarterResponseDto, [
   @IsString({ each: true })
   tags!: string[] | null;
 
-  @ApiProperty({ type: () => RolePlayUserDto })
+  @ApiProperty({ type: () => RolePlayStarterOwnerDto })
   @IsDefined()
   @ValidateNested()
-  @Type(() => RolePlayUserDto)
-  owner!: RolePlayUserDto;
+  @Type(() => RolePlayStarterOwnerDto)
+  owner!: RolePlayStarterOwnerDto;
 }
 
 export class RolePlayChatMessageSenderDto extends RolePlayUserDto {

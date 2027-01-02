@@ -22,7 +22,9 @@ type RolePlayStarter = {
 	num_likes: number;
 	created_at: string;
 	updated_at: string;
-	owner: RolePlayUser;
+	owner: RolePlayUser & {
+		timezone: string;
+	};
 };
 
 type RolePlayChatMessageSender = RolePlayUser & {
